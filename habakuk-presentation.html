@@ -1,0 +1,3686 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nevron x Hotel Habakuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray-s1: #080C13;
+  --gray-s2: #353941;
+  --gray-s3: #707379;
+  --gray-s4: #B4B6B9;
+  --gray-s5: #E0E1E2;
+  --gray-s6: #EFF0F0;
+  --blue-m1: #000126;
+  --blue-m2: #002391;
+  --blue-m3: #1B92FF;
+  --blue-m4: #73C7FF;
+  --blue-m5: #C3E9FF;
+  --blue-m6: #E1F4FF;
+  --red: #DA2025;
+  --orange: #E56600;
+  --yellow: #F6A900;
+  --green: #36A068;
+  /* Glassmorphism */
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-blur: 20px;
+  /* Radius scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+html, body {
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #000 0%, #080C13 50%, #000126 100%);
+  color: var(--white);
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+.deck {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(8px);
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.slide-number {
+  position: fixed;
+  bottom: 30px;
+  right: 40px;
+  font-size: 13px;
+  color: var(--gray-s3);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  z-index: 100;
+}
+
+.logo-footer {
+  position: fixed;
+  bottom: 26px;
+  left: 40px;
+  z-index: 100;
+  opacity: 0.4;
+}
+
+.logo-footer svg {
+  height: 18px;
+  width: auto;
+}
+
+h1 {
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+p, li {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--gray-s4);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-m3);
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gray-s4);
+  line-height: 1.5;
+  max-width: 800px;
+}
+
+.highlight { color: var(--blue-m3); }
+.highlight-yellow { color: var(--yellow); }
+.highlight-green { color: var(--green); }
+.highlight-red { color: var(--red); }
+
+strong { font-weight: 600; color: var(--white); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.four-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.stat-value {
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--blue-m3);
+  line-height: 1;
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(27,146,255,0.3);
+}
+
+.stat-label {
+  font-size: 18px;
+  color: var(--gray-s4);
+  font-weight: 500;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 50px;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-row .bar-label {
+  font-size: 13px;
+  color: var(--gray-s4);
+  text-align: right;
+}
+
+.bar-row .bar-track {
+  height: 24px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-row .bar-fill {
+  height: 100%;
+  background: var(--orange);
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+.bar-row .bar-fill.highlight-bar { background: var(--red); }
+
+.bar-row .bar-value {
+  font-size: 13px;
+  color: var(--gray-s3);
+  font-weight: 500;
+}
+
+.roi-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.roi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.roi-card.blue::before { background: var(--blue-m3); }
+.roi-card.green::before { background: var(--green); }
+.roi-card.yellow::before { background: var(--yellow); }
+.roi-card.purple::before { background: linear-gradient(90deg, var(--blue-m3), #a855f7); }
+
+.roi-value {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.roi-label {
+  font-size: 14px;
+  color: var(--gray-s3);
+}
+
+.timeline {
+  display: flex;
+  gap: 0;
+  margin-top: 32px;
+}
+
+.timeline-item {
+  flex: 1;
+  padding: 24px;
+  border-top: 3px solid var(--gray-s2);
+  position: relative;
+}
+
+.timeline-item.active {
+  border-top-color: var(--blue-m3);
+}
+
+.timeline-item .timeline-step {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue-m3);
+  margin-bottom: 8px;
+}
+
+.timeline-item h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.timeline-item p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cover-slide {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cover-slide .logo-main svg {
+  height: 40px;
+  margin-bottom: 60px;
+}
+
+.cover-slide h1 {
+  font-size: 64px;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.cover-slide .divider {
+  width: 60px;
+  height: 2px;
+  background: var(--blue-m3);
+  margin: 24px auto;
+}
+
+.testimonial {
+  background: var(--gray-s1);
+  border-left: 3px solid var(--blue-m3);
+  padding: 24px 32px;
+  border-radius: 0 12px 12px 0;
+  margin-top: 16px;
+}
+
+.testimonial p {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--gray-s4);
+  margin-bottom: 8px;
+}
+
+.testimonial .author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-s3);
+  font-style: normal;
+}
+
+.calc-basis {
+  background: rgba(27, 146, 255, 0.06);
+  border: 1px solid rgba(27, 146, 255, 0.15);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.calc-basis p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray-s4);
+}
+
+.nav-hint {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--gray-s2);
+  z-index: 100;
+}
+
+.instructions-slide {
+  background: var(--white);
+  color: var(--black);
+  overflow-y: auto;
+}
+
+.instructions-slide h1,
+.instructions-slide h2,
+.instructions-slide h3,
+.instructions-slide h4 {
+  color: var(--black);
+}
+
+.instructions-slide p,
+.instructions-slide li {
+  color: var(--gray-s2);
+  font-size: 15px;
+}
+
+.instructions-slide .label {
+  color: var(--blue-m3);
+}
+
+.instructions-slide .card {
+  background: var(--gray-s6);
+  border-color: var(--gray-s5);
+}
+
+.instructions-slide ul {
+  padding-left: 20px;
+}
+
+.instructions-slide ul li {
+  margin-bottom: 8px;
+}
+
+/* ===== SECTION NAVIGATION SIDEBAR ===== */
+.section-nav {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 150;
+}
+.section-nav__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+.section-nav__dot:hover {
+  background: rgba(27,146,255,0.4);
+  border-color: var(--blue-m3);
+}
+.section-nav__dot.active {
+  background: var(--blue-m3);
+  border-color: var(--blue-m3);
+  box-shadow: 0 0 8px rgba(27,146,255,0.4);
+}
+.section-nav__label {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.section-nav__dot:hover .section-nav__label {
+  opacity: 1;
+}
+
+/* ===== SKIP BUTTON (Feature carousel) ===== */
+.skip-btn {
+  position: absolute;
+  bottom: 54px;
+  right: 40px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 8px 20px;
+  color: var(--gray-s3);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.skip-btn:hover {
+  color: var(--white);
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===== GUEST ANALYSIS SLIDES ===== */
+.gauge-ring {
+  transition: stroke-dasharray 1.5s ease;
+}
+.comp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.comp-row .comp-name {
+  font-size: 14px;
+  color: var(--gray-s4);
+  text-align: right;
+}
+.comp-row .comp-track {
+  height: 20px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.comp-row .comp-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1.2s ease;
+  width: 0;
+}
+.comp-row .comp-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+}
+.tech-cat-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.tech-cat-item {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 200px 1fr 80px;
+  gap: 20px;
+  align-items: center;
+}
+.tech-cat-item__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+.tech-cat-item__product {
+  font-size: 11px;
+  color: var(--blue-m3);
+  margin-top: 2px;
+}
+.tech-cat-item__bar {
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  background: rgba(255,255,255,0.04);
+}
+.tech-cat-item__bar-pos {
+  height: 100%;
+  background: var(--green);
+  transition: width 1.2s ease;
+}
+.tech-cat-item__bar-neg {
+  height: 100%;
+  background: var(--red);
+  transition: width 1.2s ease;
+}
+.tech-cat-item__score {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: right;
+}
+.tech-cat-item__score-label {
+  font-size: 10px;
+  color: var(--gray-s3);
+  text-align: right;
+}
+.bridge-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.bridge-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bridge-col__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+.bridge-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bridge-col--problem .bridge-col__title { color: var(--red); border-bottom: 2px solid var(--red); }
+.bridge-col--problem .bridge-item {
+  background: rgba(218,32,37,0.06);
+  border: 1px solid rgba(218,32,37,0.15);
+  color: var(--gray-s5);
+}
+.bridge-col--solution .bridge-col__title { color: var(--green); border-bottom: 2px solid var(--green); }
+.bridge-col--solution .bridge-item {
+  background: rgba(54,160,104,0.06);
+  border: 1px solid rgba(54,160,104,0.15);
+  color: var(--gray-s5);
+}
+.bridge-arrow {
+  display: flex;
+  align-items: center;
+  padding-top: 60px;
+  color: var(--blue-m3);
+}
+.bridge-arrow svg { width: 32px; height: 32px; fill: currentColor; }
+
+@media print {
+  html, body { background: #000 !important; }
+  .slide {
+    position: relative !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    page-break-after: always;
+    height: 100vh;
+    transform: none !important;
+  }
+  .card, .roi-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--gray-s1) !important;
+  }
+  .nav-hint, .slide-number, .section-nav, .progress-bar { display: none !important; }
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--blue-m3);
+  z-index: 200;
+  transition: width 0.3s ease;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="logo-footer">
+  <svg viewBox="0 0 960 276.9" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#FFFFFF">
+      <path d="M244.3,93.9h30.5V2.1H183v30.5h61.3V93.9z M30.5,185.1H0v91.8h91.8v-30.5H30.5V185.1z M274.8,185.1h-30.5V233L30.5,2.1H0v91.8h30.5V45.7l213.7,231.1h30.5L274.8,185.1z"/>
+      <path d="M467.4,0c-15.3,0-25.3,7.5-29.8,16.7V2.1h-25.4v91.8h25.4v-53c0-13.5,8.2-20.2,19.1-20.2c11.2,0,16.1,6,16.1,18.4v54.7h25.4V35.4C498.3,10.9,485.5,0,467.4,0z M557.3,0c-26.7,0-47.2,18.8-47.2,47.7v1.4c0,29.3,20.2,46.7,47.9,46.7c25.1,0,40.9-11.1,43.9-30.9h-24c-1.6,7.7-7.4,12.8-19.1,12.8c-13.9,0-22.1-8.8-22.8-24h66.2v-7C602.1,13.9,581,0,557.3,0z M536.3,38.1c1.9-13,9.7-20.5,21.1-20.5c12.1,0,19.1,6.7,20,20.5H536.3z M813.3,0c-27.5,0-48.4,18.8-48.4,47.6V49c0,28.6,20.9,46.8,48.3,46.8c27.5,0,48.4-18.4,48.4-47.4V47C861.5,18.4,840.8,0,813.3,0z M835.7,48.6c0,17.4-8.2,27.9-22.5,27.9c-14.4,0-22.5-10.5-22.5-28.1V47c0-17.5,8.4-27.7,22.5-27.7c14.2,0,22.5,10.5,22.5,28.1V48.6z M929.1,0c-15.3,0-25.3,7.5-29.8,16.7V2.1h-25.4v91.8h25.4v-53c0-13.5,8.2-20.2,19.1-20.2c11.2,0,16.1,6,16.1,18.4v54.7H960V35.4C960,10.9,947.2,0,929.1,0z M730.6,19.7V2.1h-25.4v91.8h25.4v-46c0-17.5,10.9-23.7,29.7-23.5V0.7C745.4,0.9,736.4,7.4,730.6,19.7z M650.9,67.7L629,2.1h-27.2l33.5,91.8h28.6l33.3-91.8h-24.6L650.9,67.7z"/>
+    </g>
+  </svg>
+</div>
+
+<div class="slide-number" id="slideNumber"></div>
+<div class="nav-hint">Arrow keys or click to navigate</div>
+
+<div class="deck" id="deck">
+
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<div class="slide cover-slide active" data-slide-id="cover" data-section="0" style="position: relative; overflow: hidden;">
+  <img src="https://habakuk.si/wp-content/uploads/2025/10/Hotel1.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.7); z-index: 1;"></div>
+  <div class="logo-main" style="position: relative; z-index: 2;">
+    <svg viewBox="0 0 960 276.9" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FFFFFF">
+        <path d="M244.3,93.9h30.5V2.1H183v30.5h61.3V93.9z M30.5,185.1H0v91.8h91.8v-30.5H30.5V185.1z M274.8,185.1h-30.5V233L30.5,2.1H0v91.8h30.5V45.7l213.7,231.1h30.5L274.8,185.1z"/>
+        <path d="M467.4,0c-15.3,0-25.3,7.5-29.8,16.7V2.1h-25.4v91.8h25.4v-53c0-13.5,8.2-20.2,19.1-20.2c11.2,0,16.1,6,16.1,18.4v54.7h25.4V35.4C498.3,10.9,485.5,0,467.4,0z M557.3,0c-26.7,0-47.2,18.8-47.2,47.7v1.4c0,29.3,20.2,46.7,47.9,46.7c25.1,0,40.9-11.1,43.9-30.9h-24c-1.6,7.7-7.4,12.8-19.1,12.8c-13.9,0-22.1-8.8-22.8-24h66.2v-7C602.1,13.9,581,0,557.3,0z M536.3,38.1c1.9-13,9.7-20.5,21.1-20.5c12.1,0,19.1,6.7,20,20.5H536.3z M813.3,0c-27.5,0-48.4,18.8-48.4,47.6V49c0,28.6,20.9,46.8,48.3,46.8c27.5,0,48.4-18.4,48.4-47.4V47C861.5,18.4,840.8,0,813.3,0z M835.7,48.6c0,17.4-8.2,27.9-22.5,27.9c-14.4,0-22.5-10.5-22.5-28.1V47c0-17.5,8.4-27.7,22.5-27.7c14.2,0,22.5,10.5,22.5,28.1V48.6z M929.1,0c-15.3,0-25.3,7.5-29.8,16.7V2.1h-25.4v91.8h25.4v-53c0-13.5,8.2-20.2,19.1-20.2c11.2,0,16.1,6,16.1,18.4v54.7H960V35.4C960,10.9,947.2,0,929.1,0z M730.6,19.7V2.1h-25.4v91.8h25.4v-46c0-17.5,10.9-23.7,29.7-23.5V0.7C745.4,0.9,736.4,7.4,730.6,19.7z M650.9,67.7L629,2.1h-27.2l33.5,91.8h28.6l33.3-91.8h-24.6L650.9,67.7z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="divider" style="position: relative; z-index: 2;"></div>
+  <h1 style="position: relative; z-index: 2;">Digitalna izkušnja gostov</h1>
+  <p style="font-size: 22px; color: var(--gray-s3); margin-bottom: 16px; position: relative; z-index: 2;">Prilagojeno za</p>
+  <img src="https://habakuk.si/wp-content/uploads/2025/10/logo-light.webp" alt="Hotel Habakuk" style="height: 100px; width: auto; opacity: 0.9; margin-bottom: 40px; position: relative; z-index: 2;">
+  <p style="font-size: 15px; color: var(--gray-s3); position: relative; z-index: 2;">Februar 2026</p>
+</div>
+
+<!-- ==================== SLIDE: HI TEASER ==================== -->
+<div class="slide" data-slide-id="hi-teaser" data-section="1" style="padding: 40px 80px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+  <div class="label" style="margin-bottom: 12px;">Analiza 2.369 ocen na Booking.com</div>
+  <h1 style="margin-bottom: 48px;">Indeks kakovosti <span class="highlight-yellow">gostoljubnosti</span></h1>
+
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <svg viewBox="0 0 200 200" style="width: 340px; height: 340px;">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="url(#hiGradT)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 503" class="gauge-ring" id="hiRingTeaser" data-target="312" transform="rotate(-90 100 100)"/>
+      <defs><linearGradient id="hiGradT" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F6A900"/><stop offset="60%" stop-color="#1B92FF"/><stop offset="100%" stop-color="#002391"/></linearGradient></defs>
+      <text x="100" y="105" text-anchor="middle" fill="#fff" font-size="52" font-weight="800" font-family="Inter, sans-serif">62</text>
+      <text x="100" y="125" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="14" font-family="Inter, sans-serif">od 100</text>
+    </svg>
+
+    <p style="font-size: 18px; color: var(--gray-s3); margin-top: 24px; text-align: center;">
+      <strong style="color: var(--yellow);">8,48/10</strong> na Booking.com &middot; 2.354+ ocen
+    </p>
+    <p style="font-size: 14px; color: var(--gray-s4); margin-top: 12px;">Podrobna analiza v nadaljevanju predstavitve</p>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2: ABOUT NEVRON ==================== -->
+<div class="slide" data-slide-id="global" data-section="1">
+  <div class="label">O nas</div>
+  <h1 style="margin-bottom: 80px;">Delujemo <span class="highlight">globalno.</span></h1>
+
+  <div class="four-col">
+    <div style="text-align: center;">
+      <div class="stat-value">25+</div>
+      <div class="stat-label">Let izkušenj</div>
+    </div>
+    <div style="text-align: center;">
+      <div class="stat-value">30+</div>
+      <div class="stat-label">Držav v katerih smo prisotni</div>
+    </div>
+    <div style="text-align: center;">
+      <div class="stat-value">1M+</div>
+      <div class="stat-label">Gostov v stiku z našo tehnologijo</div>
+    </div>
+    <div style="text-align: center;">
+      <div class="stat-value">20%</div>
+      <div class="stat-label">Delež na luksuznih ladjah</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 72px; display: flex; gap: 40px; flex-wrap: wrap; align-items: center; justify-content: center; opacity: 0.7;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Aman_Resorts_logo.svg/3840px-Aman_Resorts_logo.svg.png" alt="Aman" style="height: 48px; filter: brightness(0) invert(1);">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Crystal_Cruises_Logo.png" alt="Crystal Cruises" style="height: 52px; filter: brightness(0) invert(1);">
+    <img src="https://wp.logos-download.com/wp-content/uploads/2021/01/Silversea_Cruises_Logo.png" alt="Silversea Cruises" style="height: 40px; filter: brightness(0) invert(1);">
+    <img src="https://wp.logos-download.com/wp-content/uploads/2021/02/Scenic_Luxury_Cruises__Tours_Logo.png" alt="Scenic" style="height: 48px; filter: brightness(0) invert(1);">
+    <img src="https://thetravelsuite.ie/wp-content/uploads/2023/01/Uniworld-Logo.png" alt="Uniworld" style="height: 56px; filter: brightness(0) invert(1);">
+    <img src="https://seeklogo.com/images/R/rimske-terme-logo-80965FB780-seeklogo.com.png" alt="Rimske Terme" style="height: 40px; filter: brightness(0) invert(1);">
+    <img src="https://www.edgewater.co.ck/wp-content/uploads/2025/01/f26da2_31cbe6aded6744cfa680130e2071f146mv2-300x300.png" alt="Edgewater Resort" style="height: 60px; filter: brightness(0) invert(1);">
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3: PROPERTY TYPES ==================== -->
+<div class="slide" data-slide-id="environments" data-section="1" style="padding: 0; overflow: hidden; background: #010232;">
+  <div style="position: absolute; top: 30%; left: 50%; transform: translateX(-50%); z-index: 2; text-align: center;">
+    <div class="label">Naše stranke</div>
+    <h1>Ena platforma. <span class="highlight">Vsa okolja.</span></h1>
+  </div>
+  <iframe src="_images/EnvironmentsFullScreen-SLO.svg" style="width: 100%; height: 100%; border: none; display: block; pointer-events: none;"></iframe>
+</div>
+
+<!-- ==================== SLIDE 4: REFERENCES ==================== -->
+<div class="slide" data-slide-id="references" data-section="1" style="padding: 40px 80px;">
+  <div style="display: grid; grid-template-columns: 1fr 2.2fr; gap: 48px; align-items: center; height: 100%;">
+    <div>
+      <div class="label">Reference</div>
+      <h1>Govorimo jezik <span class="highlight">vaših gostov.</span></h1>
+      <p style="margin-top: 16px; font-size: 17px; color: var(--gray-s4); line-height: 1.6;">Našim rešitvam zaupajo številni lastniki nastanitvenih objektov po vsem svetu.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+
+      <!-- Row 1 -->
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/NorthIsland1.jpg" alt="North Island Resort" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">North Island Resort</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Sejšeli</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/al-khaleej-palace-deira.jpg" alt="Al Khaleej Palace Riyadh" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Al Khaleej Palace Riyadh</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">KSA</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Anlam5.jpg" alt="Anlam" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Anlam</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Vietnam</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/SilverseaCloud.webp" alt="Silversea Cruises" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Silversea Cruises</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Monako</p>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Scenic.jpg" alt="Scenic Cruises" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Scenic Cruises</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Avstralija</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Rimske3.jpg" alt="Rimske Terme" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Rimske Terme</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Slovenija</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Aman3.jpg" alt="Aman Resort" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Aman Resort</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Italija</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Ponant.webp" alt="Ponant" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Ponant</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Francija</p>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Warwick5.jpg" alt="Warwick" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Warwick</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Katar</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Crystal.jpg" alt="Crystal" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Crystal</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">ZDA</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; overflow: hidden;">
+          <img src="_images/References/Klikea3.jpg" alt="Kilkea Hotel Castle" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--white); margin: 0;">Kilkea Hotel Castle</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">Irska</p>
+        </div>
+      </div>
+
+      <div style="border-radius: 10px; overflow: hidden; background: var(--gray-s1); border: 1px dashed rgba(255,255,255,0.15); box-shadow: 0 2px 12px rgba(0,0,0,0.3);">
+        <div style="aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;">
+          <p style="font-size: 15px; font-weight: 500; color: var(--blue-m3); margin: 0; letter-spacing: 0.02em;">+ in še več ...</p>
+        </div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 600; color: var(--gray-s4); margin: 0;">&nbsp;</p>
+          <p style="font-size: 11px; color: var(--gray-s3); margin: 2px 0 0;">&nbsp;</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5: PLATFORM + GUEST ACCESS (MERGED) ==================== -->
+<div class="slide" data-slide-id="platform" data-section="2" style="padding: 30px 80px 30px; overflow: hidden;">
+  <style>
+    .s5-platform-img {
+      max-width: 90%;
+      max-height: 78%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+
+  <div style="flex-shrink: 0; text-align: center;">
+    <div class="label">Platforma</div>
+    <h2 style="margin-bottom: 8px;">Kako <span class="highlight">deluje?</span></h2>
+  </div>
+  <div style="flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center;">
+    <img src="_images/NC-simplified-v1.svg" alt="NevronCore platforma" class="s5-platform-img">
+  </div>
+</div>
+
+<!-- ==================== SLIDE: DELIVERY MODELS ==================== -->
+<div class="slide" data-slide-id="delivery" data-section="2" style="padding: 40px 80px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+  <style>
+    .del-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-top: 48px;
+      position: relative;
+    }
+    .del-circle {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .del-circle:nth-child(2) {
+      margin: 0 -40px;
+      z-index: 2;
+    }
+    .del-circle--web {
+      background: radial-gradient(circle at 30% 30%, rgba(27,146,255,0.18), rgba(27,146,255,0.06));
+      border: 2px solid rgba(27,146,255,0.25);
+    }
+    .del-circle--native {
+      background: radial-gradient(circle at 50% 30%, rgba(246,169,0,0.18), rgba(246,169,0,0.06));
+      border: 2px solid rgba(246,169,0,0.3);
+    }
+    .del-circle--branded {
+      background: radial-gradient(circle at 70% 30%, rgba(54,160,104,0.18), rgba(54,160,104,0.06));
+      border: 2px solid rgba(54,160,104,0.25);
+    }
+    .del-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .del-circle--web .del-icon { color: var(--blue-m3); }
+    .del-circle--native .del-icon { color: var(--yellow); }
+    .del-circle--branded .del-icon { color: var(--green); }
+    .del-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .del-desc {
+      font-size: 13px;
+      color: var(--gray-s3);
+      line-height: 1.5;
+    }
+    .del-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .del-circle--web .del-tag {
+      background: rgba(27,146,255,0.12);
+      color: var(--blue-m3);
+    }
+    .del-circle--native .del-tag {
+      background: rgba(246,169,0,0.12);
+      color: var(--yellow);
+    }
+    .del-circle--branded .del-tag {
+      background: rgba(54,160,104,0.12);
+      color: var(--green);
+    }
+  </style>
+
+  <div class="label">Načini dostave</div>
+  <h1>Tri poti do <span class="highlight">gosta</span></h1>
+
+  <div class="del-wrap">
+    <div class="del-circle del-circle--web">
+      <svg class="del-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <div class="del-title">Web App</div>
+      <div class="del-desc">PWA brez namestitve.<br>QR ali povezava, odpre se takoj.</div>
+      <div class="del-tag">Brez nameščanja</div>
+    </div>
+
+    <div class="del-circle del-circle--native">
+      <svg class="del-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+      <div class="del-title">Nevron Native App</div>
+      <div class="del-desc">Polna aplikacija v App Store in Google Play pod blagovno znamko Nevron.</div>
+      <div class="del-tag">App Store + Play</div>
+    </div>
+
+    <div class="del-circle del-circle--branded">
+      <svg class="del-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 6h6"/></svg>
+      <div class="del-title">Branded Native App</div>
+      <div class="del-desc">Aplikacija po meri hotela z lastnim imenom, ikono in identiteto.</div>
+      <div class="del-tag">Vaša blagovna znamka</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 6: GUEST JOURNEY ==================== -->
+<div class="slide" data-slide-id="guest-checkin" data-section="2" style="padding: 60px 80px 48px; display: flex; flex-direction: column;">
+  <style>
+    /* ===== SLIDE 6: GUEST JOURNEY ===== */
+    .gj-header { text-align: center; }
+    .gj-header h2 { margin-bottom: 6px; }
+    .gj-subtitle { font-size: 16px; color: var(--gray-s3); margin: 0; }
+    .gj-journey {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ── Node row: CSS Grid for precise column alignment ── */
+    .gj-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      justify-items: center;
+      position: relative;
+    }
+    /* Connecting line: spans center-to-center of col 1–5 */
+    .gj-nodes::before {
+      content: '';
+      position: absolute;
+      top: 54px;
+      left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(27,146,255,0.25), rgba(27,146,255,0.35) 50%, rgba(54,160,104,0.35));
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    /* Animated dot: travels through column centers */
+    .gj-nodes::after {
+      content: '';
+      position: absolute;
+      top: 54px;
+      left: 10%;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue-m3);
+      box-shadow: 0 0 14px rgba(27,146,255,0.6);
+      transform: translate(-50%, -50%);
+      animation: gjTravel 10s ease-in-out infinite;
+      z-index: 3;
+    }
+    .gj-node-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: gjFadeIn 0.5s ease forwards;
+    }
+    .gj-node-col:nth-child(1) { animation-delay: 0.15s; }
+    .gj-node-col:nth-child(2) { animation-delay: 0.35s; }
+    .gj-node-col:nth-child(3) { animation-delay: 0.55s; }
+    .gj-node-col:nth-child(4) { animation-delay: 0.75s; }
+    .gj-node-col:nth-child(5) { animation-delay: 0.95s; }
+    .gj-num {
+      font-size: 11px; font-weight: 700; line-height: 1;
+      color: var(--blue-m3);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px; opacity: 0.5;
+    }
+    .gj-node-col:last-child .gj-num { color: var(--green); }
+    .gj-node {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--gray-s1);
+      border: 2px solid rgba(27,146,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gj-node-col:last-child .gj-node { border-color: rgba(54,160,104,0.3); }
+    .gj-node-label {
+      font-size: 15px; font-weight: 700;
+      color: var(--white);
+      margin-top: 10px;
+    }
+
+    /* ── Card row: same 5-col grid ── */
+    .gj-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .gj-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px 18px;
+      opacity: 0;
+      animation: gjFadeIn 0.4s ease forwards;
+    }
+    .gj-card:nth-child(1) { animation-delay: 0.3s; }
+    .gj-card:nth-child(2) { animation-delay: 0.5s; }
+    .gj-card:nth-child(3) { animation-delay: 0.7s; }
+    .gj-card:nth-child(4) { animation-delay: 0.9s; }
+    .gj-card:nth-child(5) { animation-delay: 1.1s; }
+    .gj-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--gray-s3);
+      line-height: 1.5;
+    }
+    .gj-item + .gj-item { margin-top: 6px; }
+    .gj-item::before {
+      content: '';
+      width: 5px; height: 5px; min-width: 5px;
+      border-radius: 50%;
+      background: var(--blue-m3);
+      margin-top: 8px;
+    }
+    .gj-card:last-child .gj-item::before { background: var(--green); }
+
+    /* ── Integration: horizontal connection bars ── */
+    .gj-int {
+      margin-top: 44px;
+      opacity: 0;
+      animation: gjFadeIn 0.5s ease forwards;
+      animation-delay: 1.3s;
+    }
+    .gj-int-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gray-s4);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .gj-int-row {
+      position: relative;
+      height: 32px;
+    }
+    .gj-int-row + .gj-int-row { margin-top: 10px; }
+    .gj-int-name {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    .gj-int-name svg { opacity: 0.7; flex-shrink: 0; }
+    .gj-int-track {
+      position: absolute;
+      inset: 0;
+    }
+    .gj-int-bar {
+      position: absolute;
+      top: 50%;
+      height: 3px;
+      border-radius: 2px;
+      transform: translateY(-50%);
+    }
+    .gj-int-bar--blue { background: rgba(27,146,255,0.3); }
+    .gj-int-bar--green { background: rgba(54,160,104,0.3); }
+    .gj-int-dot {
+      position: absolute;
+      top: 50%;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid;
+    }
+    .gj-int-dot--blue { background: rgba(27,146,255,0.15); border-color: var(--blue-m3); }
+    .gj-int-dot--green { background: rgba(54,160,104,0.15); border-color: var(--green); }
+    .gj-int-dot--yellow { background: rgba(246,169,0,0.15); border-color: var(--yellow); }
+
+    @keyframes gjFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Dot pauses at each grid column center: 10%, 30%, 50%, 70%, 90% */
+    @keyframes gjTravel {
+      0%   { left: 10%; opacity: 0; }
+      4%   { left: 10%; opacity: 1; }
+      16%  { left: 10%; }
+      22%  { left: 30%; }
+      32%  { left: 30%; }
+      38%  { left: 50%; }
+      48%  { left: 50%; }
+      54%  { left: 70%; }
+      64%  { left: 70%; }
+      70%  { left: 90%; }
+      80%  { left: 90%; opacity: 1; }
+      86%  { left: 90%; opacity: 0; }
+      100% { left: 90%; opacity: 0; }
+    }
+  </style>
+
+  <!-- Header -->
+  <div class="gj-header">
+    <div class="label">Pot gosta</div>
+    <h2>Celotna digitalna <span class="highlight">izkušnja</span></h2>
+    <p class="gj-subtitle">Od prvega dostopa do odjave. Vse na enem mestu, brez papirja, brez čakanja.</p>
+  </div>
+
+  <div class="gj-journey">
+    <!-- Node row -->
+    <div class="gj-nodes">
+      <div class="gj-node-col">
+        <div class="gj-num">01</div>
+        <div class="gj-node">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <div class="gj-node-label">Dostop</div>
+      </div>
+      <div class="gj-node-col">
+        <div class="gj-num">02</div>
+        <div class="gj-node">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="gj-node-label">Prijava</div>
+      </div>
+      <div class="gj-node-col">
+        <div class="gj-num">03</div>
+        <div class="gj-node">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <div class="gj-node-label">Odkrivanje</div>
+      </div>
+      <div class="gj-node-col">
+        <div class="gj-num">04</div>
+        <div class="gj-node">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <div class="gj-node-label">Storitve</div>
+      </div>
+      <div class="gj-node-col">
+        <div class="gj-num">05</div>
+        <div class="gj-node">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="gj-node-label">Odjava</div>
+      </div>
+    </div>
+
+    <!-- Card row -->
+    <div class="gj-cards">
+      <div class="gj-card">
+        <div class="gj-item">QR koda v sobi ali na recepciji</div>
+        <div class="gj-item">SMS ali e-poštna povezava</div>
+        <div class="gj-item">App Store / Google Play</div>
+      </div>
+      <div class="gj-card">
+        <div class="gj-item">Digitalni obrazec v manj kot 2 min</div>
+        <div class="gj-item">Sken dokumenta in e-podpis</div>
+        <div class="gj-item">Brez čakanja na recepciji</div>
+      </div>
+      <div class="gj-card">
+        <div class="gj-item">Ponudba hotela, jedilni list, wellness</div>
+        <div class="gj-item">Room service in naročila</div>
+        <div class="gj-item">AI chatbot za odgovore 24/7</div>
+      </div>
+      <div class="gj-card">
+        <div class="gj-item">Naročila, rezervacije, My Room</div>
+        <div class="gj-item">Early check-in / late check-out</div>
+        <div class="gj-item">Preskok čiščenja sobe</div>
+      </div>
+      <div class="gj-card">
+        <div class="gj-item">Digitalni check-out</div>
+        <div class="gj-item">Ocene in povratne informacije</div>
+        <div class="gj-item">Deljenje na družbena omrežja</div>
+      </div>
+    </div>
+
+    <!-- Integration: connection bars aligned to grid columns -->
+    <div class="gj-int">
+      <div class="gj-int-title">Integracije v ozadju</div>
+      <!-- Analitika: all 5 steps -->
+      <div class="gj-int-row">
+        <div class="gj-int-name" style="color: var(--blue-m3);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analitika
+        </div>
+        <div class="gj-int-track">
+          <div class="gj-int-bar gj-int-bar--blue" style="left: 10%; right: 10%;"></div>
+          <div class="gj-int-dot gj-int-dot--blue" style="left: 10%;"></div>
+          <div class="gj-int-dot gj-int-dot--blue" style="left: 30%;"></div>
+          <div class="gj-int-dot gj-int-dot--blue" style="left: 50%;"></div>
+          <div class="gj-int-dot gj-int-dot--blue" style="left: 70%;"></div>
+          <div class="gj-int-dot gj-int-dot--blue" style="left: 90%;"></div>
+        </div>
+      </div>
+      <!-- PMS: check-in, services, check-out (cols 2,4,5) -->
+      <div class="gj-int-row">
+        <div class="gj-int-name" style="color: var(--green);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          PMS sinhronizacija
+        </div>
+        <div class="gj-int-track">
+          <div class="gj-int-bar gj-int-bar--green" style="left: 30%; right: 10%;"></div>
+          <div class="gj-int-dot gj-int-dot--green" style="left: 30%;"></div>
+          <div class="gj-int-dot gj-int-dot--green" style="left: 70%;"></div>
+          <div class="gj-int-dot gj-int-dot--green" style="left: 90%;"></div>
+        </div>
+      </div>
+      <!-- eTurizem: check-in only (col 2) -->
+      <div class="gj-int-row">
+        <div class="gj-int-name" style="color: var(--yellow);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L3 7v6c0 5.25 3.75 10.13 9 11.25C17.25 23.13 21 18.25 21 13V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+          eTurizem (AJPES)
+        </div>
+        <div class="gj-int-track">
+          <div class="gj-int-dot gj-int-dot--yellow" style="left: 30%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 7: FEATURE SPOTLIGHT ==================== -->
+<div class="slide" data-slide-id="feature-spotlight" data-section="2" style="padding: 60px 80px; overflow: hidden;">
+  <style>
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      height: 100%;
+      align-items: center;
+    }
+    .spotlight-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .spotlight-left h2 {
+      margin-bottom: 32px;
+    }
+    .spotlight-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .spotlight-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+    }
+    .spotlight-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(27,146,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .spotlight-card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .spotlight-card-desc {
+      font-size: 13px;
+      color: var(--gray-s3);
+      line-height: 1.5;
+    }
+    .spotlight-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      height: 100%;
+    }
+    .spotlight-phone {
+      flex: 1;
+      max-width: calc((100vh - 120px) * 0.42);
+      max-height: 85%;
+      background: linear-gradient(165deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 5px;
+      box-shadow:
+        0 32px 80px rgba(0,0,0,0.7),
+        0 8px 24px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.09);
+      overflow: hidden;
+      position: relative;
+    }
+    .spotlight-phone::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 6px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 3px;
+      z-index: 2;
+    }
+    .spotlight-phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-radius: 35px;
+    }
+  </style>
+
+  <div class="spotlight-grid">
+    <div class="spotlight-left">
+      <div class="label" style="color: var(--blue-m3);">Izpostavljeno</div>
+      <h2>Izpostavite vsako <span class="highlight">ponudbo</span></h2>
+
+      <div class="spotlight-cards">
+        <div class="spotlight-card">
+          <div class="spotlight-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B92FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="spotlight-card-title">Takojšnja objava</div>
+            <div class="spotlight-card-desc">Objavite jedilne liste, vinske karte, wellness pakete, izlete ali promocije v trenutku. Brez tiskanja, brez čakanja.</div>
+          </div>
+        </div>
+        <div class="spotlight-card">
+          <div class="spotlight-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B92FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="spotlight-card-title">Rezervacije in naročila</div>
+            <div class="spotlight-card-desc">Gostje rezervirajo izlete, wellness termine ali naročijo iz jedilnega lista neposredno v aplikaciji. Brez klica na recepcijo.</div>
+          </div>
+        </div>
+        <div class="spotlight-card">
+          <div class="spotlight-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B92FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="spotlight-card-title">Večjezična podpora</div>
+            <div class="spotlight-card-desc">Ponudbe se samodejno prilagodijo jeziku gosta. Brez ločnih PDF datotek ali prevodov na recepciji.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spotlight-right">
+      <div class="spotlight-phone"><img src="_images/WineList_Screen.png" alt="Vinska karta"></div>
+      <div class="spotlight-phone"><img src="_images/WineTourBooking.png" alt="Rezervacija izleta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 8: NEVRONCORE FEATURES ==================== -->
+<div class="slide" data-slide-id="features" data-section="2" style="padding: 0; overflow: hidden;">
+  <style>
+    /* ===== SLIDE 8: FEATURE FULLSCREEN ===== */
+    .s8-feature {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 45% 55%;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .s8-feature.s8-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .s8-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px;
+    }
+    .s8-left h1 {
+      margin-bottom: 24px;
+    }
+    .s8-desc {
+      font-size: 18px;
+      color: var(--gray-s4);
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0;
+    }
+    .s8-right {
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 24px;
+      overflow: hidden;
+      padding: 52px 0 68px 32px;
+    }
+    .s8-phone {
+      flex: 1;
+      max-width: calc((100vh - 120px) * 0.45);
+      background: linear-gradient(165deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 5px;
+      box-shadow:
+        0 32px 80px rgba(0,0,0,0.7),
+        0 8px 24px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.09);
+      overflow: hidden;
+      position: relative;
+    }
+    .s8-phone::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 6px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 3px;
+      z-index: 2;
+    }
+    .s8-phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-radius: 35px;
+    }
+    /* Dot navigation */
+    .s8-dots {
+      position: absolute;
+      bottom: 54px;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .s8-dot {
+      width: 22px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.12);
+      transition: background 0.3s, width 0.3s;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .s8-dot.s8-dot-active {
+      width: 34px;
+      background: var(--blue-m3);
+    }
+    /* Category label color overrides for slide 8 */
+    .s8-cat-priority { color: var(--blue-m3); }
+    .s8-cat-services { color: var(--green); }
+    .s8-cat-essential { color: var(--gray-s3); }
+    .s8-cat-media { color: var(--yellow); }
+    /* Inline TOP badge */
+    .s8-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      margin-left: 10px;
+      color: var(--blue-m3);
+      background: rgba(27,146,255,0.12);
+    }
+  </style>
+
+  <!-- ── Funkcionalnost 01: Prilagodljiv dashboard ── -->
+  <div class="s8-feature s8-active">
+    <div class="s8-left">
+      <div class="label s8-cat-priority">Prednostno <span class="s8-badge">TOP</span></div>
+      <h1>Prilagodljiv <span class="highlight">dashboard</span></h1>
+      <p class="s8-desc">Oblikujte nadzorno ploščo, ki popolnoma ustreza vaši blagovni znamki. Dodajte logotip, barve, promocijske pasice in prilagodite razporeditev elementov za popolnoma personaliziran videz.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/CustomDashboard1.png" alt="Prilagodljiv dashboard"></div>
+      <div class="s8-phone"><img src="_images/Dashboard_Screen.png" alt="Prilagodljiv dashboard"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 02: Skrb za sobo ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-priority">Prednostno <span class="s8-badge">TOP</span></div>
+      <h1>Skrb za <span class="highlight">sobo</span></h1>
+      <p class="s8-desc">Gostje hitro sporočijo napake v sobi ali zahtevajo dodatne amenitete. Od pokvarjenih aparatov do svežega perila: potrebe gostov dosežejo vaše osebje za takojšnje ukrepanje.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/RoomCare1.png" alt="Skrb za sobo"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/RoomCare2.png" alt="Skrb za sobo"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 04: Moja soba ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-priority">Prednostno <span class="s8-badge">TOP</span></div>
+      <h1>Moja <span class="highlight">soba</span></h1>
+      <p class="s8-desc">Moja soba združuje ključne možnosti bivanja na enem mestu. Gostje upravljajo svojo sobo brez stika z recepcijo: pozna odjava, nadgradnja sobe, preskok dnevnega čiščenja.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/MyRoom1.png" alt="Moja soba"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/MyRoom2.png" alt="Moja soba"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 05: Fast check-in ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-services">Storitve</div>
+      <h1>Fast <span class="highlight">check-in</span></h1>
+      <p class="s8-desc">Zmanjšajte čakalne vrste na recepciji. Gostje se prijavijo hitro, pred ali ob prihodu. Preskočijo vrsto in takoj začnejo uživati bivanje, vaše osebje pa se posveti osebnim stikom.</p>
+      <p style="font-size: 28px; font-weight: 400; color: var(--white); margin-top: 24px; line-height: 1.2;">+ Integracija <span class="highlight">digitalnega ključa & ključavnic</span></p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/fastCheckIn1.png" alt="Fast check-in"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/fastCheckIn2.png" alt="Fast check-in"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 06: Wellness rezervacije ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-services">Storitve</div>
+      <h1>Wellness <span class="highlight">rezervacije</span></h1>
+      <p class="s8-desc">Gostom omogočite rezervacijo wellness storitev in terminov neposredno v aplikaciji. Od spa tretmajev do aktivnosti, vse z le nekaj dotiki zaslona.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/Wellness1.png" alt="Wellness rezervacije"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/Wellness2.png" alt="Wellness rezervacije"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 07: Naročila in košarica ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-services">Storitve</div>
+      <h1>Naročila <span class="highlight">&amp; košarica</span></h1>
+      <p class="s8-desc">Gostje naročijo sobno strežbo, spa izdelke ali druge amenitete enostavno v aplikaciji. Pregledajo ponudbo, dodajo več artiklov v košarico in naročijo dostavo v sobo. Po želji lahko izberejo tudi načrtovano naročilo ter nastavijo datum in uro želene dostave.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/RoomService1.png" alt="Naročila in košarica"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/RoomService2.png" alt="Naročila in košarica"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 08: Moje razpoloženje ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-essential">Osnovno</div>
+      <h1>Moje <span class="highlight">razpoloženje</span></h1>
+      <p class="s8-desc">Zaznajte zadovoljstvo gostov in hitro ukrepajte. Sistem beleži razpoloženje gostov in omogoča osebju, da takoj obravnava morebitne težave ter tako izboljša celotno izkušnjo.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/Mymood1.png" alt="Moje razpoloženje"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/Mymood2.png" alt="Moje razpoloženje"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 09: Klepet v živo ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-essential">Osnovno</div>
+      <h1>Klepet <span class="highlight">v živo</span></h1>
+      <p class="s8-desc">Takojšnji odgovori na vprašanja gostov prek vgrajenega klepeta. Od vprašanj o amenitetah do pomoči pri rezervacijah. Klepet poenostavi komunikacijo in zmanjša obremenitev recepcije.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/Chat1.png" alt="Klepet v živo"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/Chat2.png" alt="Klepet v živo"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 10: Družbena omrežja ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-essential">Osnovno</div>
+      <h1>Družbena <span class="highlight">omrežja</span></h1>
+      <p class="s8-desc">Gostom omogočite enostavno deljenje pozitivnih izkušenj na družbenih omrežjih. Prilagojeni pozivi olajšajo objavo ocen, prijav ali fotografij za organsko razširitev dosega vašega hotela.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/SocialMedia1.png" alt="Družbena omrežja"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/SocialMedia2.png" alt="Družbena omrežja"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 11: Ocene ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-essential">Osnovno</div>
+      <h1>Ocene <span class="highlight">gostov</span></h1>
+      <p class="s8-desc">Spodbujajte goste k pisanju ocen na platformah kot sta TripAdvisor ali Google. Z neposredno povezavo na platforme zadovoljni gostje delijo pozitivne izkušnje in krepijo ugled vašega hotela.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/Ratings1.png" alt="Ocene"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/Ratings2.png" alt="Ocene"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 12: Moji interesi ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-essential">Osnovno</div>
+      <h1>Moji <span class="highlight">interesi</span></h1>
+      <p class="s8-desc">Gostje izberejo svoje preference za personalizacijo bivanja. Hotel doda ali odstrani kategorije glede na svojo ponudbo: prehrana, wellness, lokalne aktivnosti.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/MyInterests1.png" alt="Moji interesi"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/MyInterests2.png" alt="Moji interesi"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 13: Prilagojene ankete ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-essential">Osnovno</div>
+      <h1>Prilagojene <span class="highlight">ankete</span></h1>
+      <p class="s8-desc">Z anketami po meri zberite dragocene povratne informacije gostov in izboljšajte storitve. Bodisi o bivanju, specifičnih storitvah ali novih ponudbah. Ankete omogočajo neposreden vpogled.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/Survey1.png" alt="Prilagojene ankete"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/Survey2.png" alt="Prilagojene ankete"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 14: Video na zahtevo ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-media">Mediji</div>
+      <h1>Video <span class="highlight">na zahtevo</span></h1>
+      <p class="s8-desc">Zagotovite licencirane filme, serije in prilagojene vsebine na zahtevo. Gostje izberejo med žanri in uživajo popoln filmski večer kar v svoji sobi.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/VOD1.png" alt="Video na zahtevo"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/VOD2.png" alt="Video na zahtevo"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost 15: Zvok na zahtevo ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-media">Mediji</div>
+      <h1>Zvok <span class="highlight">na zahtevo</span></h1>
+      <p class="s8-desc">Zagotovite gostom popoln zvočni soundtrack za bivanje: glasba, podcasti in ekskluzivne zvočne vsebine za sprostitev, informiranost ali navdih. Od izbranih playlistov do lokalne glasbe.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/AOD1.png" alt="Zvok na zahtevo"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/AOD2.png" alt="Zvok na zahtevo"></div>
+    </div>
+  </div>
+
+  <!-- ── Funkcionalnost: Nevron AI Intelligence ── -->
+  <div class="s8-feature">
+    <div class="s8-left">
+      <div class="label s8-cat-priority">Prednostno <span class="s8-badge">TOP</span></div>
+      <h1>Nevron <span class="highlight">AI</span> Intelligence</h1>
+      <p class="s8-desc">Zagotovite takojšnje, inteligentne odgovore brez dodatne obremenitve osebja. Nevron AI skrbi za komunikacijo z gosti, od informacij do rezervacij, hitreje, dosledneje in vedno v duhu vaše blagovne znamke.</p>
+    </div>
+    <div class="s8-right">
+      <div class="s8-phone"><img src="_images/Screenshots/AIintelligence1.png" alt="AI Intelligence"></div>
+      <div class="s8-phone"><img src="_images/Screenshots/AIintelligence2.png" alt="AI Intelligence"></div>
+    </div>
+  </div>
+
+  <!-- Dot navigation -->
+  <div class="s8-dots">
+    <div class="s8-dot s8-dot-active" onclick="showS8Feature(0); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(1); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(2); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(3); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(4); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(5); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(6); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(7); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(8); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(9); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(10); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(11); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(12); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(13); event.stopPropagation();"></div>
+    <div class="s8-dot" onclick="showS8Feature(14); event.stopPropagation();"></div>
+  </div>
+
+  <!-- Skip button -->
+  <button class="skip-btn" onclick="skipCarousel(); event.stopPropagation();">Preskoči &rarr;</button>
+
+</div>
+
+<!-- ==================== SLIDE: AI HOTEL FACTS ==================== -->
+<div class="slide" data-slide-id="ai-facts" data-section="3" style="padding: 40px 80px;">
+  <style>
+    .aif-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+    .aif-card { padding: 24px 20px; border-radius: 12px; }
+    .aif-card--blue { background: rgba(27,146,255,0.08); border: 1px solid rgba(27,146,255,0.18); }
+    .aif-card--green { background: rgba(54,160,104,0.08); border: 1px solid rgba(54,160,104,0.18); }
+    .aif-card--yellow { background: rgba(246,169,0,0.08); border: 1px solid rgba(246,169,0,0.18); }
+    .aif-stat { font-size: 42px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+    .aif-desc { font-size: 13px; color: var(--gray-s3); line-height: 1.4; }
+  </style>
+  <div class="label">Podatki iz industrije</div>
+  <h1 style="margin-bottom: 4px;">Kaj bi moral vedeti <span class="highlight">vsak hotelir</span></h1>
+  <p style="font-size: 16px; color: var(--gray-s3);">Gostje že uporabljajo AI za načrtovanje in rezervacijo potovanj in trend se pospešuje.</p>
+
+  <div class="aif-grid">
+    <div class="aif-card aif-card--blue">
+      <div class="aif-stat" style="color: var(--blue-m3);">1 od 3</div>
+      <div class="aif-desc">potnikov že uporablja AI za rezervacijo počitnic</div>
+    </div>
+    <div class="aif-card aif-card--yellow">
+      <div class="aif-stat" style="color: var(--yellow);">44%</div>
+      <div class="aif-desc">hotelskih podjetij pričakuje, da bo AI preoblikoval industrijo</div>
+    </div>
+    <div class="aif-card aif-card--blue">
+      <div class="aif-stat" style="color: var(--blue-m3);">98%</div>
+      <div class="aif-desc">uporabnikov AI ga uporablja za načrtovanje ali rezervacijo potovanj</div>
+    </div>
+    <div class="aif-card aif-card--blue">
+      <div class="aif-stat" style="color: var(--blue-m3);">67%</div>
+      <div class="aif-desc">potnikov je že uporabilo AI pri načrtovanju potovanj</div>
+    </div>
+    <div class="aif-card aif-card--blue">
+      <div class="aif-stat" style="color: var(--blue-m3);">40%</div>
+      <div class="aif-desc">potnikov bi uporabilo AI za iskanje popolnega hotela</div>
+    </div>
+    <div class="aif-card aif-card--blue">
+      <div class="aif-stat" style="color: var(--blue-m3);">35%</div>
+      <div class="aif-desc">pravi, da je AI najbolj uporaben za primerjavo cen hotelov</div>
+    </div>
+    <div class="aif-card aif-card--green">
+      <div class="aif-stat" style="color: var(--green);">94%</div>
+      <div class="aif-desc">zaupa AI priporočilom enako kot drugim virom</div>
+    </div>
+    <div class="aif-card aif-card--green">
+      <div class="aif-stat" style="color: var(--green);">96%</div>
+      <div class="aif-desc">je zadovoljnih z AI priporočili za potovanja</div>
+    </div>
+  </div>
+
+  <p style="font-size: 11px; color: var(--gray-s4); margin-top: 20px;">Viri: Adyen Hospitality & Travel Report 2025; Booking.com; Expedia Group; Hotel Management.</p>
+</div>
+
+<!-- ==================== SLIDE 8: AI GUEST AGENT CAPABILITIES ==================== -->
+<div class="slide" data-slide-id="ai-capabilities" data-section="3" style="padding: 40px 80px;">
+  <div class="label">AI intelligence</div>
+  <h2 style="margin-bottom: 12px;">AI Guest Agent: kaj zmore za <span class="highlight">vaše goste</span></h2>
+  <p style="margin-bottom: 40px; font-size: 16px; color: var(--gray-s3);">Nevronov AI klepet ne nadomešča osebja. Ga razbremeni rutinskih nalog, da se lahko posveti temu, kar šteje: osebni stik z gostom.</p>
+
+  <!-- Row 1 -->
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px;">
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/Ai-1.png" alt="AI chatbot 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Odgovori na vprašanja</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">FAQ, storitve, wellness, restavracija, okolica</p>
+      </div>
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-2.png" alt="AI chatbot 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Room service naročila</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">Gost naroči direktno preko pogovora</p>
+      </div>
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-3.png" alt="AI chatbot 3" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Večjezična podpora</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">10+ jezikov, samodejno prepoznavanje</p>
+      </div>
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-4.png" alt="AI chatbot 4" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Zahtevki za sobo</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">Brisače, vzglavniki, čiščenje, minibar</p>
+      </div>
+    </div>
+  </div>
+  <!-- Row 2 -->
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;">
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-5.png" alt="AI chatbot 5" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Lokalne znamenitosti</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">Priporočila za izlete, restavracije, aktivnosti</p>
+      </div>
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-6.png" alt="AI chatbot 6" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Pomoč pri rezervacijah</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">wellness, restavracija, okolico, storitve</p>
+      </div>
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-7.png" alt="AI chatbot 7" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Preusmerjanje na osebje</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">Ko je potreben človeški stik, AI preda recepciji</p>
+      </div>
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="aspect-ratio: 16/9; overflow: hidden;">
+        <img src="_images/AiIntelligence/AI-8.png" alt="AI chatbot 8" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="padding: 12px 14px;">
+        <p style="font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 2px;">Baza znanja hotela</p>
+        <p style="font-size: 11px; color: var(--gray-s3); line-height: 1.4;">Prilagojen na pravila, ponudbo in vsebino Hotel Habakuk</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background: rgba(27,146,255,0.04); border: 1px solid rgba(27,146,255,0.12); padding: 16px 24px; text-align: center;">
+    <p style="font-size: 15px; color: var(--white);">AI Guest Agent je prilagojen specifično za <strong>Hotel Habakuk</strong>: pozna vaše storitve, wellness, restavracija, okolico, storitve, vinsko ponudbo in pravila.</p>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 9: AI TIME SAVINGS ==================== -->
+<div class="slide" data-slide-id="ai-savings" data-section="3" style="padding: 40px 80px;">
+  <div class="label">Prihranek časa</div>
+  <h2 style="margin-bottom: 12px;">Kako AI razbremeni <span class="highlight">vaše osebje</span></h2>
+  <p style="margin-bottom: 40px; font-size: 16px; color: var(--gray-s3);">Recepcija prejema dnevno na desetine enakih vprašanj. AI klepet jih obravnava takoj, osebje pa se posveti zahtevnejšim gostom.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 40px;">
+    <div style="text-align: center; padding: 28px 16px; background: rgba(54,160,104,0.06); border: 1px solid rgba(54,160,104,0.12); border-radius: 12px;">
+      <div style="font-size: 48px; font-weight: 700; color: var(--green);">~70%</div>
+      <div style="font-size: 14px; color: var(--gray-s3); margin-top: 8px;">manj poizvedb<br>na recepciji</div>
+    </div>
+    <div style="text-align: center; padding: 28px 16px; background: rgba(54,160,104,0.06); border: 1px solid rgba(54,160,104,0.12); border-radius: 12px;">
+      <div style="font-size: 48px; font-weight: 700; color: var(--green);">24/7</div>
+      <div style="font-size: 14px; color: var(--gray-s3); margin-top: 8px;">razpoložljivost<br>za goste</div>
+    </div>
+    <div style="text-align: center; padding: 28px 16px; background: rgba(54,160,104,0.06); border: 1px solid rgba(54,160,104,0.12); border-radius: 12px;">
+      <div style="font-size: 48px; font-weight: 700; color: var(--green);">10+</div>
+      <div style="font-size: 14px; color: var(--gray-s3); margin-top: 8px;">podprtih<br>jezikov</div>
+    </div>
+    <div style="text-align: center; padding: 28px 16px; background: rgba(54,160,104,0.06); border: 1px solid rgba(54,160,104,0.12); border-radius: 12px;">
+      <div style="font-size: 48px; font-weight: 700; color: var(--green);">&lt;2s</div>
+      <div style="font-size: 14px; color: var(--gray-s3); margin-top: 8px;">odzivni čas<br>na vprašanje</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== SLIDE 10: AI IMPLEMENTATION PHASES ==================== -->
+<div class="slide" data-slide-id="ai-phases" data-section="3" style="padding: 40px 80px; overflow: hidden;">
+  <style>
+    /* ===== SLIDE 12: UNIFIED ANIMATION LAYOUT ===== */
+    .s12-header {
+      text-align: left;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ===== SINGLE UNIFIED CANVAS ===== */
+    .s12-canvas {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      flex-shrink: 0;
+    }
+
+    /* ===== PHASE LABELS ROW ===== */
+    .s12-phases {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+      flex-shrink: 0;
+    }
+    .s12-phase {
+      text-align: center;
+    }
+    .s12-phase-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .s12-phase:nth-child(1) .s12-phase-num { color: var(--blue-m3); }
+    .s12-phase:nth-child(2) .s12-phase-num { color: var(--yellow); }
+    .s12-phase:nth-child(3) .s12-phase-num { color: var(--green); }
+    .s12-phase-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .s12-phase-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--gray-s4);
+    }
+
+    /* ===== SVG CONNECTIONS LAYER ===== */
+    .s12-connections {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* --- Connection lines: folders to Nevron --- */
+    .s12-connections .conn-folder-hub {
+      stroke: rgba(27,146,255,0.5);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      opacity: 0;
+    }
+    .conn-folder-hub.cfh1 { --line-delay: 3.0s; }
+    .conn-folder-hub.cfh2 { --line-delay: 3.2s; }
+    .conn-folder-hub.cfh3 { --line-delay: 3.4s; }
+    [data-slide-id="ai-phases"].active .conn-folder-hub.cfh1 { animation: s12LineDrawBlue 0.6s cubic-bezier(0.4,0,0.2,1) forwards 1.8s; }
+    [data-slide-id="ai-phases"].active .conn-folder-hub.cfh2 { animation: s12LineDrawBlue 0.6s cubic-bezier(0.4,0,0.2,1) forwards 1.9s; }
+    [data-slide-id="ai-phases"].active .conn-folder-hub.cfh3 { animation: s12LineDrawBlue 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.0s; }
+
+    @keyframes s12LineDrawBlue {
+      from { opacity: 0; stroke-dashoffset: 60; }
+      to { opacity: 0.6; stroke-dashoffset: 0; }
+    }
+
+    /* --- Connection lines: Nevron to tools --- */
+    .s12-connections .conn-hub-tool {
+      stroke: rgba(246,169,0,0.5);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      opacity: 0;
+    }
+    [data-slide-id="ai-phases"].active .conn-hub-tool.cht1 { animation: s12LineDrawYellow 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.2s; }
+    [data-slide-id="ai-phases"].active .conn-hub-tool.cht2 { animation: s12LineDrawYellow 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.3s; }
+    [data-slide-id="ai-phases"].active .conn-hub-tool.cht3 { animation: s12LineDrawYellow 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.4s; }
+    [data-slide-id="ai-phases"].active .conn-hub-tool.cht4 { animation: s12LineDrawYellow 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.5s; }
+    [data-slide-id="ai-phases"].active .conn-hub-tool.cht5 { animation: s12LineDrawYellow 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.6s; }
+
+    @keyframes s12LineDrawYellow {
+      from { opacity: 0; stroke-dashoffset: 60; }
+      to { opacity: 0.6; stroke-dashoffset: 0; }
+    }
+
+    /* --- Connection lines: people to tools --- */
+    .s12-connections .conn-person-tool {
+      stroke: rgba(54,160,104,0.4);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      opacity: 0;
+    }
+    [data-slide-id="ai-phases"].active .conn-person-tool.cpt1 { animation: s12LineDrawGreen 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.2s; }
+    [data-slide-id="ai-phases"].active .conn-person-tool.cpt2 { animation: s12LineDrawGreen 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.3s; }
+    [data-slide-id="ai-phases"].active .conn-person-tool.cpt3 { animation: s12LineDrawGreen 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.4s; }
+    [data-slide-id="ai-phases"].active .conn-person-tool.cpt4 { animation: s12LineDrawGreen 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.5s; }
+    [data-slide-id="ai-phases"].active .conn-person-tool.cpt5 { animation: s12LineDrawGreen 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.6s; }
+
+    @keyframes s12LineDrawGreen {
+      from { opacity: 0; stroke-dashoffset: 40; }
+      to { opacity: 0.5; stroke-dashoffset: 0; }
+    }
+
+    /* ===== PHASE 1: SCATTERED DOCUMENTS ===== */
+    .s12-doc {
+      position: absolute;
+      width: 52px;
+      height: 60px;
+      background: rgba(27,146,255,0.1);
+      border: 1.5px solid rgba(27,146,255,0.4);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      z-index: 2;
+    }
+    .s12-doc svg { opacity: 0.9; }
+    .s12-doc::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: var(--blue-m4);
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Scattered start positions (left third of canvas) */
+    .s12-doc.sd1 { left: 2%; top: 15%; }
+    .s12-doc.sd2 { left: 18%; top: 5%; }
+    .s12-doc.sd3 { left: 8%; top: 55%; }
+    .s12-doc.sd4 { left: 22%; top: 65%; }
+    .s12-doc.sd5 { left: 0%; top: 38%; }
+    .s12-doc.sd6 { left: 15%; top: 35%; }
+    .s12-doc.sd7 { left: 28%; top: 18%; }
+
+    /* Phase 1a: docs appear scattered */
+    [data-slide-id="ai-phases"].active .s12-doc.sd1 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.2s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd2 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.35s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd3 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.5s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd4 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.65s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd5 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.8s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd6 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.95s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd7 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 1.1s; }
+
+    @keyframes s12DocAppear {
+      from { opacity: 0; transform: scale(0.5) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Phase 1b: docs fly to folder positions */
+    [data-slide-id="ai-phases"].active .s12-doc.sd1 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.1s, s12FlyToFolder1a 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.8s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd2 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.2s, s12FlyToFolder1b 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.9s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd3 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.25s, s12FlyToFolder2a 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.95s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd4 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.3s, s12FlyToFolder2b 0.5s cubic-bezier(0.4,0,0.2,1) forwards 1.0s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd5 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.35s, s12FlyToFolder3a 0.5s cubic-bezier(0.4,0,0.2,1) forwards 1.05s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd6 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.4s, s12FlyToFolder3b 0.5s cubic-bezier(0.4,0,0.2,1) forwards 1.1s; }
+    [data-slide-id="ai-phases"].active .s12-doc.sd7 { animation: s12DocAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 0.45s, s12FlyToFolder1c 0.5s cubic-bezier(0.4,0,0.2,1) forwards 1.15s; }
+
+    /* Docs shrink and fade as they merge into folders */
+    @keyframes s12FlyToFolder1a { to { left: 7%; top: 12%; opacity: 0; transform: scale(0.3); } }
+    @keyframes s12FlyToFolder1b { to { left: 7%; top: 12%; opacity: 0; transform: scale(0.3); } }
+    @keyframes s12FlyToFolder1c { to { left: 7%; top: 12%; opacity: 0; transform: scale(0.3); } }
+    @keyframes s12FlyToFolder2a { to { left: 7%; top: 40%; opacity: 0; transform: scale(0.3); } }
+    @keyframes s12FlyToFolder2b { to { left: 7%; top: 40%; opacity: 0; transform: scale(0.3); } }
+    @keyframes s12FlyToFolder3a { to { left: 7%; top: 68%; opacity: 0; transform: scale(0.3); } }
+    @keyframes s12FlyToFolder3b { to { left: 7%; top: 68%; opacity: 0; transform: scale(0.3); } }
+
+    /* ===== PHASE 1: ORGANIZED FOLDERS ===== */
+    .s12-folder {
+      position: absolute;
+      width: 130px;
+      height: 80px;
+      background: rgba(27,146,255,0.12);
+      border: 1.5px solid rgba(27,146,255,0.5);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      z-index: 3;
+    }
+    .s12-folder svg { opacity: 0.9; }
+    .s12-folder-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-m4);
+      letter-spacing: 0.05em;
+    }
+    .s12-folder-count {
+      font-size: 9px;
+      color: rgba(27,146,255,0.6);
+      font-weight: 500;
+    }
+
+    /* Folder positions: left column, stacked vertically */
+    .s12-folder.sf1 { left: 4%; top: 8%; }
+    .s12-folder.sf2 { left: 4%; top: 38%; }
+    .s12-folder.sf3 { left: 4%; top: 68%; }
+
+    [data-slide-id="ai-phases"].active .s12-folder.sf1 { animation: s12FolderAppear 0.6s cubic-bezier(0.4,0,0.2,1) forwards 1.3s; }
+    [data-slide-id="ai-phases"].active .s12-folder.sf2 { animation: s12FolderAppear 0.6s cubic-bezier(0.4,0,0.2,1) forwards 1.4s; }
+    [data-slide-id="ai-phases"].active .s12-folder.sf3 { animation: s12FolderAppear 0.6s cubic-bezier(0.4,0,0.2,1) forwards 1.5s; }
+
+    @keyframes s12FolderAppear {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ===== PHASE 2: NEVRON HUB (center) ===== */
+    .s12-hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      z-index: 5;
+    }
+    .s12-hub-box {
+      width: 120px;
+      height: 120px;
+      background: rgba(246,169,0,0.1);
+      border: 2px solid rgba(246,169,0,0.5);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s12-hub-box .s12-nevron-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+    .s12-hub-box .s12-nevron-sub {
+      font-size: 8px;
+      font-weight: 600;
+      color: rgba(246,169,0,0.7);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    [data-slide-id="ai-phases"].active .s12-hub {
+      animation: s12HubAppear 0.7s cubic-bezier(0.4,0,0.2,1) forwards 1.7s;
+    }
+
+    @keyframes s12HubAppear {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* ===== PHASE 2: TOOL NODES (right side) ===== */
+    .s12-tool {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      background: rgba(246,169,0,0.1);
+      border: 1.5px solid rgba(246,169,0,0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0;
+      z-index: 4;
+    }
+    .s12-tool svg { opacity: 0.9; }
+    .s12-tool span {
+      font-size: 9px;
+      color: var(--yellow);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Tool positions: around the Nevron hub in center */
+    .s12-tool.st1 { left: 50%; top: 0%; transform: translateX(-50%); }
+    .s12-tool.st2 { left: 37%; top: 18%; }
+    .s12-tool.st3 { left: 56%; top: 18%; }
+    .s12-tool.st4 { left: 37%; top: 68%; }
+    .s12-tool.st5 { left: 56%; top: 68%; }
+
+    [data-slide-id="ai-phases"].active .s12-tool.st1 { animation: s12ToolAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.0s; }
+    [data-slide-id="ai-phases"].active .s12-tool.st2 { animation: s12ToolAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.1s; }
+    [data-slide-id="ai-phases"].active .s12-tool.st3 { animation: s12ToolAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.2s; }
+    [data-slide-id="ai-phases"].active .s12-tool.st4 { animation: s12ToolAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.3s; }
+    [data-slide-id="ai-phases"].active .s12-tool.st5 { animation: s12ToolAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.4s; }
+
+    @keyframes s12ToolAppear {
+      from { opacity: 0; transform: scale(0.5) translateY(5px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    /* Override for top tool which has translateX */
+    .s12-tool.st1 { transform-origin: center; }
+    [data-slide-id="ai-phases"].active .s12-tool.st1 {
+      animation: s12ToolAppearCenter 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.0s;
+    }
+    @keyframes s12ToolAppearCenter {
+      from { opacity: 0; transform: translateX(-50%) scale(0.5); }
+      to { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    /* ===== PHASE 3: PEOPLE AVATARS (bottom/edges) ===== */
+    .s12-person {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      z-index: 4;
+    }
+    .s12-person-avatar {
+      width: 54px;
+      height: 54px;
+      background: rgba(54,160,104,0.08);
+      border: 1.5px solid rgba(54,160,104,0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(54,160,104,0.1);
+    }
+    .s12-person-avatar svg { opacity: 1; }
+    .s12-person span {
+      font-size: 10px;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* People positions: circular layout above Faza 3 (right third), mirroring tool layout */
+    .s12-person.sp1 { right: 14%; top: 0%; }
+    .s12-person.sp2 { right: 4%; top: 18%; }
+    .s12-person.sp3 { right: 24%; top: 18%; }
+    .s12-person.sp4 { right: 4%; top: 55%; }
+    .s12-person.sp5 { right: 24%; top: 55%; }
+
+    [data-slide-id="ai-phases"].active .s12-person.sp1 { animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.0s; }
+    [data-slide-id="ai-phases"].active .s12-person.sp2 { animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.1s; }
+    [data-slide-id="ai-phases"].active .s12-person.sp3 { animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.2s; }
+    [data-slide-id="ai-phases"].active .s12-person.sp4 { animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.3s; }
+    [data-slide-id="ai-phases"].active .s12-person.sp5 { animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 3.4s; }
+
+    @keyframes s12PersonAppear {
+      from { opacity: 0; transform: translateX(20px) scale(0.7); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* ===== PHASE 3: SYSTEM ALIVE GLOW ===== */
+    .s12-glow-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 1px solid rgba(246,169,0,0.3);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    [data-slide-id="ai-phases"].active .s12-glow-ring {
+      animation: s12GlowPulse 2.5s ease-in-out infinite 6.5s;
+    }
+
+    @keyframes s12GlowPulse {
+      0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.8); border-color: rgba(246,169,0,0.15); }
+    }
+
+    /* Second glow ring for depth */
+    .s12-glow-ring-2 {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 1px solid rgba(54,160,104,0.2);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    [data-slide-id="ai-phases"].active .s12-glow-ring-2 {
+      animation: s12GlowPulse2 2.5s ease-in-out infinite 7.0s;
+    }
+
+    @keyframes s12GlowPulse2 {
+      0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.5; transform: translate(-50%, -50%) scale(2.2); border-color: rgba(54,160,104,0.1); }
+    }
+
+    /* ===== FLOW ARROWS (subtle directional indicators) ===== */
+    .s12-flow-arrow {
+      position: absolute;
+      font-size: 18px;
+      color: rgba(255,255,255,0.15);
+      opacity: 0;
+      z-index: 1;
+    }
+    .s12-flow-arrow.fa1 { left: 22%; top: 46%; }
+    .s12-flow-arrow.fa2 { right: 22%; top: 46%; }
+
+    [data-slide-id="ai-phases"].active .s12-flow-arrow.fa1 {
+      animation: s12ArrowFade 0.5s ease forwards 1.7s;
+    }
+    [data-slide-id="ai-phases"].active .s12-flow-arrow.fa2 {
+      animation: s12ArrowFade 0.5s ease forwards 2.2s;
+    }
+
+    @keyframes s12ArrowFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== AMBIENT / IDLE ANIMATIONS (after all phases settle) ===== */
+
+    /* Hub breathing glow */
+    [data-slide-id="ai-phases"].active .s12-hub-box {
+      animation: s12HubBreathe 3s ease-in-out infinite 4.5s;
+    }
+    @keyframes s12HubBreathe {
+      0%, 100% { box-shadow: 0 0 20px rgba(246,169,0,0.08); border-color: rgba(246,169,0,0.5); }
+      50% { box-shadow: 0 0 40px rgba(246,169,0,0.2); border-color: rgba(246,169,0,0.7); }
+    }
+
+    /* Folders gentle float */
+    [data-slide-id="ai-phases"].active .s12-folder.sf1 {
+      animation: s12FolderAppear 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.2s, s12Float 4s ease-in-out infinite 4.5s;
+    }
+    [data-slide-id="ai-phases"].active .s12-folder.sf2 {
+      animation: s12FolderAppear 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.35s, s12Float 4s ease-in-out infinite 4.8s;
+    }
+    [data-slide-id="ai-phases"].active .s12-folder.sf3 {
+      animation: s12FolderAppear 0.6s cubic-bezier(0.4,0,0.2,1) forwards 2.5s, s12Float 4s ease-in-out infinite 7.6s;
+    }
+    @keyframes s12Float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Tools gentle pulse */
+    [data-slide-id="ai-phases"].active .s12-tool {
+      --idle-delay: 7s;
+    }
+    [data-slide-id="ai-phases"].active .s12-tool.st2,
+    [data-slide-id="ai-phases"].active .s12-tool.st3,
+    [data-slide-id="ai-phases"].active .s12-tool.st4,
+    [data-slide-id="ai-phases"].active .s12-tool.st5 {
+      animation: s12ToolAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards var(--appear-delay), s12ToolPulse 3.5s ease-in-out infinite var(--idle-delay);
+    }
+    .s12-tool.st2 { --appear-delay: 3.6s; --idle-delay: 7.2s; }
+    .s12-tool.st3 { --appear-delay: 3.8s; --idle-delay: 7.5s; }
+    .s12-tool.st4 { --appear-delay: 4.0s; --idle-delay: 7.8s; }
+    .s12-tool.st5 { --appear-delay: 4.2s; --idle-delay: 8.1s; }
+    [data-slide-id="ai-phases"].active .s12-tool.st1 {
+      animation: s12ToolAppearCenter 0.5s cubic-bezier(0.4,0,0.2,1) forwards 2.0s, s12ToolPulseCenter 3.5s ease-in-out infinite 4.5s;
+    }
+    @keyframes s12ToolPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(246,169,0,0); }
+      50% { box-shadow: 0 0 14px rgba(246,169,0,0.15); }
+    }
+    @keyframes s12ToolPulseCenter {
+      0%, 100% { box-shadow: 0 0 0 rgba(246,169,0,0); transform: translateX(-50%); }
+      50% { box-shadow: 0 0 14px rgba(246,169,0,0.15); transform: translateX(-50%); }
+    }
+
+    /* People gentle float (staggered) */
+    [data-slide-id="ai-phases"].active .s12-person.sp1 {
+      animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 5.2s, s12PersonFloat 4.5s ease-in-out infinite 7.2s;
+    }
+    [data-slide-id="ai-phases"].active .s12-person.sp2 {
+      animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 5.4s, s12PersonFloat 4.5s ease-in-out infinite 7.6s;
+    }
+    [data-slide-id="ai-phases"].active .s12-person.sp3 {
+      animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 5.6s, s12PersonFloat 4.5s ease-in-out infinite 8.0s;
+    }
+    [data-slide-id="ai-phases"].active .s12-person.sp4 {
+      animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 5.8s, s12PersonFloat 4.5s ease-in-out infinite 8.4s;
+    }
+    [data-slide-id="ai-phases"].active .s12-person.sp5 {
+      animation: s12PersonAppear 0.5s cubic-bezier(0.4,0,0.2,1) forwards 6.0s, s12PersonFloat 4.5s ease-in-out infinite 8.8s;
+    }
+    @keyframes s12PersonFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Connection lines subtle opacity breathing */
+    [data-slide-id="ai-phases"].active .conn-folder-hub {
+      animation: s12LineDrawBlue 0.6s cubic-bezier(0.4,0,0.2,1) forwards var(--line-delay, 3s), s12LineBreathe 3s ease-in-out infinite 7.5s;
+    }
+    @keyframes s12LineBreathe {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Data flow particles along connections */
+    .s12-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      opacity: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .s12-particle.blue { background: var(--blue-m3); }
+    .s12-particle.yellow { background: var(--yellow); }
+    .s12-particle.green { background: var(--green); }
+
+    /* Particle paths: left to center (blue) */
+    [data-slide-id="ai-phases"].active .s12-particle.pb1 {
+      animation: s12ParticleLC1 2.5s linear infinite 7.5s;
+    }
+    [data-slide-id="ai-phases"].active .s12-particle.pb2 {
+      animation: s12ParticleLC2 2.5s linear infinite 8.3s;
+    }
+    [data-slide-id="ai-phases"].active .s12-particle.pb3 {
+      animation: s12ParticleLC3 2.5s linear infinite 9.1s;
+    }
+    @keyframes s12ParticleLC1 {
+      0% { left: 14%; top: 18%; opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { left: 44%; top: 42%; opacity: 0; }
+    }
+    @keyframes s12ParticleLC2 {
+      0% { left: 14%; top: 46%; opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { left: 44%; top: 48%; opacity: 0; }
+    }
+    @keyframes s12ParticleLC3 {
+      0% { left: 14%; top: 76%; opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { left: 44%; top: 54%; opacity: 0; }
+    }
+
+    /* Particle paths: center to right (green) */
+    [data-slide-id="ai-phases"].active .s12-particle.pg1 {
+      animation: s12ParticleCR1 2.8s linear infinite 8s;
+    }
+    [data-slide-id="ai-phases"].active .s12-particle.pg2 {
+      animation: s12ParticleCR2 2.8s linear infinite 8.9s;
+    }
+    [data-slide-id="ai-phases"].active .s12-particle.pg3 {
+      animation: s12ParticleCR3 2.8s linear infinite 9.7s;
+    }
+    @keyframes s12ParticleCR1 {
+      0% { left: 56%; top: 28%; opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { left: 82%; top: 8%; opacity: 0; }
+    }
+    @keyframes s12ParticleCR2 {
+      0% { left: 56%; top: 48%; opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { left: 78%; top: 26%; opacity: 0; }
+    }
+    @keyframes s12ParticleCR3 {
+      0% { left: 56%; top: 68%; opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { left: 78%; top: 60%; opacity: 0; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="s12-header">
+    <div class="label">Uvedba AI-a</div>
+    <h1 style="margin-bottom: 8px;">Trije koraki do <span class="highlight">AI izkušnje</span></h1>
+    <p class="subtitle" style="margin-bottom: 0;">Enostavno. Postopno. Brez motenj za goste ali osebje.</p>
+  </div>
+
+  <!-- UNIFIED ANIMATION CANVAS -->
+  <div class="s12-canvas">
+
+    <!-- SVG Connection Lines -->
+    <svg class="s12-connections" viewBox="0 0 1760 400" preserveAspectRatio="xMidYMid meet">
+      <!-- Folder to Nevron hub lines -->
+      <line class="conn-folder-hub cfh1" x1="240" y1="65" x2="820" y2="170"/>
+      <line class="conn-folder-hub cfh2" x1="240" y1="190" x2="820" y2="200"/>
+      <line class="conn-folder-hub cfh3" x1="240" y1="320" x2="820" y2="230"/>
+      <!-- Hub to tool lines (tools orbit hub center) -->
+      <line class="conn-hub-tool cht1" x1="880" y1="160" x2="880" y2="32"/>
+      <line class="conn-hub-tool cht2" x1="830" y1="170" x2="680" y2="100"/>
+      <line class="conn-hub-tool cht3" x1="930" y1="170" x2="1040" y2="100"/>
+      <line class="conn-hub-tool cht4" x1="830" y1="240" x2="680" y2="300"/>
+      <line class="conn-hub-tool cht5" x1="930" y1="240" x2="1040" y2="300"/>
+      <!-- Tool to people lines (center tools to circular layout on right) -->
+      <line class="conn-person-tool cpt1" x1="1040" y1="100" x2="1480" y2="30"/>
+      <line class="conn-person-tool cpt2" x1="1040" y1="100" x2="1620" y2="100"/>
+      <line class="conn-person-tool cpt3" x1="1040" y1="200" x2="1340" y2="100"/>
+      <line class="conn-person-tool cpt4" x1="1040" y1="300" x2="1620" y2="250"/>
+      <line class="conn-person-tool cpt5" x1="1040" y1="300" x2="1340" y2="250"/>
+    </svg>
+
+    <!-- Glow rings (Phase 3 alive effect) -->
+    <div class="s12-glow-ring"></div>
+    <div class="s12-glow-ring-2"></div>
+
+    <!-- Flow direction arrows -->
+    <div class="s12-flow-arrow fa1">→</div>
+    <div class="s12-flow-arrow fa2">→</div>
+
+    <!-- Data flow particles -->
+    <div class="s12-particle blue pb1"></div>
+    <div class="s12-particle blue pb2"></div>
+    <div class="s12-particle blue pb3"></div>
+    <div class="s12-particle green pg1"></div>
+    <div class="s12-particle green pg2"></div>
+    <div class="s12-particle green pg3"></div>
+
+    <!-- PHASE 1: Scattered documents -->
+    <div class="s12-doc sd1" data-label="Cenik">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <div class="s12-doc sd2" data-label="Meni">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <div class="s12-doc sd3" data-label="Pravila">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <div class="s12-doc sd4" data-label="Wellness">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+    <div class="s12-doc sd5" data-label="FAQ">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </div>
+    <div class="s12-doc sd6" data-label="Lokacija">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div class="s12-doc sd7" data-label="Storitve">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m4)" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    </div>
+
+    <!-- PHASE 1: Organized folders (appear after docs fly in) -->
+    <div class="s12-folder sf1">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span class="s12-folder-label">Storitve</span>
+      <span class="s12-folder-count">3 dokumenti</span>
+    </div>
+    <div class="s12-folder sf2">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span class="s12-folder-label">Pravila</span>
+      <span class="s12-folder-count">2 dokumenta</span>
+    </div>
+    <div class="s12-folder sf3">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue-m3)" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span class="s12-folder-label">FAQ / Wellness</span>
+      <span class="s12-folder-count">2 dokumenta</span>
+    </div>
+
+    <!-- PHASE 2: Nevron Hub (center) -->
+    <div class="s12-hub">
+      <div class="s12-hub-box">
+        <svg viewBox="0 0 275 277" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+          <g fill="var(--yellow)">
+            <path d="M244.3,93.9h30.5V2.1H183v30.5h61.3V93.9z M30.5,185.1H0v91.8h91.8v-30.5H30.5V185.1z M274.8,185.1h-30.5V233L30.5,2.1H0v91.8h30.5V45.7l213.7,231.1h30.5L274.8,185.1z"/>
+          </g>
+        </svg>
+        <div class="s12-nevron-text">Nevron</div>
+        <div class="s12-nevron-sub">AI Rešitve</div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: Tool nodes (right side) -->
+    <div class="s12-tool st1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Check-in</span>
+    </div>
+    <div class="s12-tool st2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chatbot</span>
+    </div>
+    <div class="s12-tool st3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      <span>PMS</span>
+    </div>
+    <div class="s12-tool st4">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <span>Porocila</span>
+    </div>
+    <div class="s12-tool st5">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.5"><path d="M12 2L3 7v6c0 5.25 3.75 10.13 9 11.25 5.25-1.12 9-6 9-11.25V7l-9-5z"/></svg>
+      <span>FURS</span>
+    </div>
+
+    <!-- PHASE 3: People avatars (bottom/edges) -->
+    <div class="s12-person sp1">
+      <div class="s12-person-avatar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span>Recepcija</span>
+    </div>
+    <div class="s12-person sp2">
+      <div class="s12-person-avatar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span>Vodstvo</span>
+    </div>
+    <div class="s12-person sp3">
+      <div class="s12-person-avatar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span>Wellness</span>
+    </div>
+    <div class="s12-person sp4">
+      <div class="s12-person-avatar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span>Restavracija</span>
+    </div>
+    <div class="s12-person sp5">
+      <div class="s12-person-avatar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span>Kongres</span>
+    </div>
+  </div>
+
+  <!-- PHASE LABELS -->
+  <div class="s12-phases">
+    <div class="s12-phase">
+      <div class="s12-phase-num">Faza 1</div>
+      <div class="s12-phase-title">Gradnja konteksta</div>
+      <div class="s12-phase-desc">Zberemo vse o vašem hotelu. To postane baza znanja za AI.</div>
+    </div>
+    <div class="s12-phase">
+      <div class="s12-phase-num">Faza 2</div>
+      <div class="s12-phase-title">Zagon orodij</div>
+      <div class="s12-phase-desc">Kontekst se poveze z Nevron AI Intelligence. Orodja zaživijo.</div>
+    </div>
+    <div class="s12-phase">
+      <div class="s12-phase-num">Faza 3</div>
+      <div class="s12-phase-title">Uvajanje zaposlenih</div>
+      <div class="s12-phase-desc">Osebje usposobimo za delo z AI orodji. Prakticno, po oddelkih.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 14: K-SHAPED ECONOMY ==================== -->
+<div class="slide" data-slide-id="k-economy" data-section="3">
+  <div class="two-col">
+    <div>
+      <div class="label">Prihodnost je zdaj</div>
+      <h1>Ekonomija v obliki <span class="highlight">K</span></h1>
+      <p style="margin-bottom: 24px;">Podjetja, ki sprejemajo AI tehnologije, rastejo eksponentno. Tista, ki ne, stagnirajo ali propadajo.</p>
+      <p style="margin-bottom: 24px;">To ni trend, ki bo minil. To je strukturni premik v načinu poslovanja.</p>
+      <p><strong>Vprašanje ni "ali" uvesti AI, ampak "kako hitro".</strong></p>
+    </div>
+    <div>
+      <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%;">
+        <!-- Grid lines -->
+        <line x1="80" y1="50" x2="80" y2="350" stroke="#353941" stroke-width="1"/>
+        <line x1="80" y1="200" x2="460" y2="200" stroke="#353941" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- Y axis labels -->
+        <text x="70" y="55" fill="#707379" font-size="12" text-anchor="end" font-family="Inter, sans-serif">Rast</text>
+        <text x="70" y="205" fill="#707379" font-size="12" text-anchor="end" font-family="Inter, sans-serif">Danes</text>
+        <text x="70" y="350" fill="#707379" font-size="12" text-anchor="end" font-family="Inter, sans-serif">Upad</text>
+
+        <!-- X axis labels -->
+        <text x="80" y="380" fill="#707379" font-size="12" font-family="Inter, sans-serif">2024</text>
+        <text x="270" y="380" fill="#707379" font-size="12" font-family="Inter, sans-serif">2025</text>
+        <text x="440" y="380" fill="#707379" font-size="12" font-family="Inter, sans-serif">2026</text>
+
+        <!-- Rising line (AI adopters) -->
+        <path d="M80,200 Q200,180 270,140 T460,50" fill="none" stroke="#1B92FF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="460" cy="50" r="5" fill="#1B92FF"/>
+        <text x="365" y="42" fill="#1B92FF" font-size="13" font-weight="600" font-family="Inter, sans-serif">AI uporabniki</text>
+
+        <!-- Declining line (Non-adopters) -->
+        <path d="M80,200 Q200,220 270,260 T460,340" fill="none" stroke="#DA2025" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="460" cy="340" r="5" fill="#DA2025"/>
+        <text x="100" y="338" fill="#DA2025" font-size="13" font-weight="600" font-family="Inter, sans-serif">Brez sprememb</text>
+
+        <!-- Center label -->
+        <text x="270" y="205" fill="#707379" font-size="44" font-weight="700" text-anchor="middle" opacity="0.22" font-family="Inter, sans-serif">K</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 15: AI ADOPTION BY INDUSTRY ==================== -->
+<div class="slide" data-slide-id="ai-adoption" data-section="3">
+  <div class="label">Priložnost</div>
+  <h2 style="margin-bottom: 8px;">V katerih panogah so AI agenti najbolj razširjeni?</h2>
+  <p style="margin-bottom: 32px; color: var(--gray-s3); font-size: 15px;">Turizem in logistika sta na zadnjem mestu z le <strong style="color: var(--red);">0,8%</strong> uporabe. To je ogromna priložnost za zgodnje posvojitelje.</p>
+
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">Programski inženiring</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+      <div class="bar-value">49,7%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Avtomatizacija pisarn</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 18%;"></div></div>
+      <div class="bar-value">9,1%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Drugo</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 14%;"></div></div>
+      <div class="bar-value">7,1%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Marketing in copywriting</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 9%;"></div></div>
+      <div class="bar-value">4,4%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Prodaja in CRM</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 8.5%;"></div></div>
+      <div class="bar-value">4,3%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Finance in računovodstvo</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 8%;"></div></div>
+      <div class="bar-value">4,0%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Analiza podatkov</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 7%;"></div></div>
+      <div class="bar-value">3,5%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Izobraževanje</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 3.5%;"></div></div>
+      <div class="bar-value">1,8%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">E-commerce</div>
+      <div class="bar-track"><div class="bar-fill" style="width: 2.6%;"></div></div>
+      <div class="bar-value">1,3%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color: var(--red); font-weight: 600;">Turizem in logistika</div>
+      <div class="bar-track"><div class="bar-fill highlight-bar" style="width: 1.6%; min-width: 12px;"></div></div>
+      <div class="bar-value" style="color: var(--red); font-weight: 700;">0,8%</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- IF:GUEST_ANALYSIS -->
+
+<!-- ==================== SLIDE: REPUTATION FORMULA ==================== -->
+<div class="slide" data-slide-id="reputation" data-section="4" style="padding: 40px 80px;">
+  <style>
+    .s14-score { font-size: 140px; font-weight: 800; color: var(--green); line-height: 1; letter-spacing: -0.03em; }
+    .s14-score-label { font-size: 16px; font-weight: 500; color: var(--gray-s3); margin-top: 16px; }
+    .s14-formula { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 16px 24px; background: rgba(246,169,0,0.06); border: 1px solid rgba(246,169,0,0.2); border-radius: 12px; width: fit-content; }
+    .s14-formula-val { font-size: 28px; font-weight: 700; color: var(--yellow); }
+    .s14-formula-eq { font-size: 20px; color: var(--gray-s3); }
+    .s14-formula-result { font-size: 28px; font-weight: 700; color: var(--white); }
+    .s14-formula-note { font-size: 13px; color: var(--gray-s4); }
+  </style>
+  <div class="two-col" style="align-items: center;">
+    <div>
+      <div class="label">Formula uspeha</div>
+      <h1 style="margin-bottom: 16px;">Ocena kot <span class="highlight-yellow">valuta</span></h1>
+      <div class="s14-score">8,5</div>
+      <div class="s14-score-label">Booking.com &middot; 2.354+ ocen</div>
+      <div class="s14-formula">
+        <div><div class="s14-formula-val">+0.1</div><div class="s14-formula-note">točke ocene</div></div>
+        <div class="s14-formula-eq">=</div>
+        <div><div class="s14-formula-result">+EUR 10</div><div class="s14-formula-note">na sobo na noč</div></div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: flex-start; overflow: visible;">
+      <svg id="s14RadarSvg" viewBox="0 0 760 640" style="width: 100%; max-width: 760px; overflow: visible;"
+        data-scores="8.9,8.6,8.8,8.8,8.4,9.2,7.9"
+        data-labels="Osebje,Opremljenost,Čistoča,Udobje,Vrednost,Lokacija,Brezžični wifi"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 11: HOSPITALITY INDEX ==================== -->
+<div class="slide" data-slide-id="hi-index" data-section="4" style="padding: 40px 80px;">
+  <div class="label">Analiza 2.369 ocen na Booking.com</div>
+  <h1 style="margin-bottom: 40px;">Indeks kakovosti <span class="highlight-yellow">gostoljubnosti</span></h1>
+  <div class="two-col" style="gap: 80px;">
+    <div style="display: flex; flex-direction: column; align-items: center;">
+      <svg viewBox="0 0 200 200" style="width: 300px; height: 300px;">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#hiGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 503" class="gauge-ring" id="hiRing" data-target="312" transform="rotate(-90 100 100)"/>
+        <defs><linearGradient id="hiGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F6A900"/><stop offset="60%" stop-color="#1B92FF"/><stop offset="100%" stop-color="#002391"/></linearGradient></defs>
+        <text x="100" y="105" text-anchor="middle" fill="#fff" font-size="52" font-weight="800" font-family="Inter, sans-serif">62</text>
+        <text x="100" y="125" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="14" font-family="Inter, sans-serif">od 100</text>
+      </svg>
+      <p style="font-size: 14px; color: var(--gray-s3); margin-top: 12px;">Uteženo povprečje 7 komponent</p>
+    </div>
+    <div>
+      <div class="comp-row">
+        <div class="comp-name">Zadovoljstvo gostov <span style="color:var(--gray-s3);">(20%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="85%" style="background:var(--green);"></div></div>
+        <div class="comp-val">85</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Wellness in ponudba <span style="color:var(--gray-s3);">(15%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="62%" style="background:var(--yellow);"></div></div>
+        <div class="comp-val">62</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Hrana in pijača <span style="color:var(--gray-s3);">(15%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="60%" style="background:var(--yellow);"></div></div>
+        <div class="comp-val">60</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Osebje <span style="color:var(--gray-s3);">(15%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="58%" style="background:var(--yellow);"></div></div>
+        <div class="comp-val">58</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Kakovost sob <span style="color:var(--gray-s3);">(15%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="55%" style="background:var(--orange);"></div></div>
+        <div class="comp-val">55</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Zaznava vrednosti <span style="color:var(--gray-s3);">(10%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="50%" style="background:var(--red);"></div></div>
+        <div class="comp-val">50</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-name">Sobna tehnologija <span style="color:var(--gray-s3);">(10%)</span></div>
+        <div class="comp-track"><div class="comp-fill" data-width="46%" style="background:var(--red);"></div></div>
+        <div class="comp-val">46</div>
+      </div>
+      <div style="margin-top: 24px; padding: 16px 20px; background: rgba(246,169,0,0.06); border: 1px solid rgba(246,169,0,0.15); border-radius: 10px;">
+        <p style="font-size: 13px; color: var(--gray-s4); line-height: 1.6; margin: 0;"><strong style="color: var(--yellow);">8,48/10</strong> skupna ocena na Booking.com, a podrobna analiza razkriva področja s prostorom za izboljšanje, ki jih številka sama ne pokaže.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 12: TECHNOLOGY INDEX ==================== -->
+<div class="slide" data-slide-id="ti-index" data-section="4" style="padding: 40px 80px;">
+  <div style="display: grid; grid-template-columns: 280px 1fr; gap: 60px; align-items: center; height: 100%;">
+    <div>
+      <div class="label">Guest Experience Technology</div>
+      <h2 style="font-size: 40px; margin-bottom: 32px;">Technology<br>Index</h2>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <svg viewBox="0 0 200 200" style="width: 200px; height: 200px;">
+          <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="url(#tiGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 490" class="gauge-ring" id="tiRing" data-target="225" transform="rotate(-90 100 100)"/>
+          <defs><linearGradient id="tiGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#DA2025"/><stop offset="50%" stop-color="#E56600"/><stop offset="100%" stop-color="#F6A900"/></linearGradient></defs>
+          <text x="100" y="105" text-anchor="middle" fill="#fff" font-size="44" font-weight="800" font-family="Inter, sans-serif">46</text>
+          <text x="100" y="125" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="13" font-family="Inter, sans-serif">od 100</text>
+        </svg>
+      </div>
+      <div style="margin-top: 24px; text-align: center;">
+        <div style="display: flex; gap: 24px; justify-content: center;">
+          <div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--red);">6,72</div>
+            <div style="font-size: 11px; color: var(--gray-s3);">Povp. ocena<br>tech reviewjev</div>
+          </div>
+          <div style="width: 1px; background: rgba(255,255,255,0.08);"></div>
+          <div>
+            <div style="font-size: 28px; font-weight: 700; color: var(--blue-m3);">8,48</div>
+            <div style="font-size: 11px; color: var(--gray-s3);">Povp. ocena<br>vseh gostov</div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--red); font-weight: 600; margin-top: 16px;">85,2% omemb tehnologije je negativnih</p>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 15px; color: var(--gray-s4); margin-bottom: 24px; line-height: 1.6;">Gostje, ki omenjajo sobno tehnologijo, ocenijo hotel za <strong style="color: var(--red);">1,76 točke nižje</strong> od povprečja.</p>
+      <div class="tech-cat-row">
+        <div class="tech-cat-item">
+          <div>
+            <div class="tech-cat-item__name">Digitalna komunikacija</div>
+            <div class="tech-cat-item__product">Nevron Mobile + Welcome Screen</div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-s3); margin-bottom: 4px;">
+              <span>5 poz.</span><span>20 neg.</span>
+            </div>
+            <div class="tech-cat-item__bar">
+              <div class="tech-cat-item__bar-pos" style="width: 20%;"></div>
+              <div class="tech-cat-item__bar-neg" style="width: 80%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tech-cat-item__score" style="color: var(--red);">6,60</div>
+            <div class="tech-cat-item__score-label">25 omemb</div>
+          </div>
+        </div>
+
+        <div class="tech-cat-item">
+          <div>
+            <div class="tech-cat-item__name">Wi-Fi / Internet</div>
+            <div class="tech-cat-item__product">Nevron Mobile App</div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-s3); margin-bottom: 4px;">
+              <span>2 poz.</span><span>17 neg.</span>
+            </div>
+            <div class="tech-cat-item__bar">
+              <div class="tech-cat-item__bar-pos" style="width: 10.5%;"></div>
+              <div class="tech-cat-item__bar-neg" style="width: 89.5%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tech-cat-item__score" style="color: var(--red);">6,84</div>
+            <div class="tech-cat-item__score-label">19 omemb</div>
+          </div>
+        </div>
+
+        <div class="tech-cat-item" style="border-color: rgba(27,146,255,0.2);">
+          <div>
+            <div class="tech-cat-item__name">TV in zabava</div>
+            <div class="tech-cat-item__product">Nevron IPTV <span style="color: var(--green); font-size: 10px; font-weight: 600;">NAMEŠČEN</span></div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-s3); margin-bottom: 4px;">
+              <span>2 poz.</span><span>15 neg.</span>
+            </div>
+            <div class="tech-cat-item__bar">
+              <div class="tech-cat-item__bar-pos" style="width: 11.8%;"></div>
+              <div class="tech-cat-item__bar-neg" style="width: 88.2%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="tech-cat-item__score" style="color: var(--red);">5,65</div>
+            <div class="tech-cat-item__score-label">17 omemb</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 20px; padding: 14px 20px; background: rgba(27,146,255,0.06); border: 1px solid rgba(27,146,255,0.12); border-radius: 10px;">
+        <p style="font-size: 13px; color: var(--gray-s4); line-height: 1.5; margin: 0;">Nevron IPTV je že nameščen. Z aktivacijo <strong style="color: var(--blue-m3);">Nevron Mobile</strong> in dodatnih modulov (naročanje, ankete, welcome screen) se lahko ta indeks dvigne za <strong>15 do 25 točk</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 13: PROBLEM → SOLUTION BRIDGE ==================== -->
+<div class="slide" data-slide-id="bridge" data-section="4" style="padding: 40px 80px;">
+  <div class="label">Naslednji korak</div>
+  <h1 style="margin-bottom: 12px;">Od pritožb do <span class="highlight">digitalne izkušnje</span></h1>
+  <p style="margin-bottom: 36px; font-size: 16px; max-width: 750px;">Kaj gostje danes kritizirajo in kako Nevron Mobile to neposredno rešuje.</p>
+  <div class="bridge-grid">
+    <div class="bridge-col bridge-col--problem">
+      <div class="bridge-col__title">Pritožbe gostov</div>
+      <div class="bridge-item">Check-out traja 35 minut, dolge čakalne vrste <span style="font-size:11px;color:var(--red);">(25 omemb)</span></div>
+      <div class="bridge-item">TV nedelujoč ali slabo nameščen <span style="font-size:11px;color:var(--red);">(17 omemb)</span></div>
+      <div class="bridge-item">Gostje niso informirani o urnikih, cenah, storitvah <span style="font-size:11px;color:var(--red);">(80+ omemb)</span></div>
+      <div class="bridge-item">Jezikovna ovira z osebjem <span style="font-size:11px;color:var(--red);">(15+ omemb)</span></div>
+      <div class="bridge-item">Počasna ali neodzivna sobna strežba <span style="font-size:11px;color:var(--red);">(iz pritožb o osebju)</span></div>
+    </div>
+    <div class="bridge-arrow">
+      <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+    </div>
+    <div class="bridge-col bridge-col--solution">
+      <div class="bridge-col__title">Nevron Mobile rešitev</div>
+      <div class="bridge-item"><strong>Fast Check-in/out:</strong> digitalni postopek brez čakalnih vrst, PWA brez namestitve</div>
+      <div class="bridge-item"><strong>Diagnostika napak & Cloud IPTV:</strong> odkrivanje težav, IPTV rešitev v oblaku z informacijami o hotelu, storitvami in naročanjem</div>
+      <div class="bridge-item"><strong>360° informiranje gosta:</strong> urniki, cene, wellness časi, dogodki v realnem času</div>
+      <div class="bridge-item"><strong>AI klepet:</strong> večjezičen, 24/7, v jeziku gosta, brez čakanja na recepcijo</div>
+      <div class="bridge-item"><strong>Digitalno naročanje:</strong> zahtevki za čiščenje, vzdrževanje in strežbo z avtomatskim sledenjem statusa</div>
+    </div>
+  </div>
+  <div style="margin-top: 28px; display: flex; gap: 32px; align-items: center; justify-content: center;">
+    <div style="padding: 14px 24px; background: rgba(54,160,104,0.08); border: 1px solid rgba(54,160,104,0.2); border-radius: 10px; text-align: center;">
+      <div style="font-size: 11px; color: var(--gray-s3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Že nameščen</div>
+      <div style="font-size: 16px; font-weight: 600; color: var(--green);">Nevron IPTV</div>
+    </div>
+    <div style="font-size: 24px; color: var(--gray-s3);">+</div>
+    <div style="padding: 14px 24px; background: rgba(27,146,255,0.08); border: 2px solid rgba(27,146,255,0.3); border-radius: 10px; text-align: center;">
+      <div style="font-size: 11px; color: var(--gray-s3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Naslednji korak</div>
+      <div style="font-size: 16px; font-weight: 600; color: var(--blue-m3);">Nevron Mobile</div>
+    </div>
+    <div style="font-size: 24px; color: var(--gray-s3);">=</div>
+    <div style="padding: 14px 24px; background: rgba(246,169,0,0.08); border: 1px solid rgba(246,169,0,0.2); border-radius: 10px; text-align: center;">
+      <div style="font-size: 11px; color: var(--gray-s3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;">Potencialni dvig</div>
+      <div style="font-size: 16px; font-weight: 600; color: var(--yellow);">+0,15 do 0,3 točke ocene</div>
+    </div>
+  </div>
+</div>
+
+<!-- /IF:GUEST_ANALYSIS -->
+
+<!-- ==================== SLIDE 17: ROI PROJECTION ==================== -->
+<div class="slide" data-slide-id="roi" data-section="5" style="padding: 40px 80px;">
+  <div class="label">ROI projekcija</div>
+  <h2 style="margin-bottom: 8px;">Ocenjena letna korist za Hotel Habakuk</h2>
+  <p style="margin-bottom: 28px; color: var(--gray-s3); font-size: 15px;">Projekcije na podlagi podatkov iz industrije (0,1 točke ocene = EUR 10 na sobo na noč).</p>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px;">
+    <div class="roi-card" style="background: rgba(27,146,255,0.06); border-color: rgba(27,146,255,0.15);">
+      <div class="roi-value" style="color: var(--blue-m3);">EUR 339.270</div>
+      <div class="roi-label">Učinek višje ocene</div>
+    </div>
+    <div class="roi-card" style="background: rgba(54,160,104,0.06); border-color: rgba(54,160,104,0.15);">
+      <div class="roi-value" style="color: var(--green);">EUR 101.781</div>
+      <div class="roi-label">Prihodki iz upsella</div>
+    </div>
+    <div class="roi-card" style="background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.15);">
+      <div class="roi-value" style="color: #8B5CF6;">EUR 76.336</div>
+      <div class="roi-label">Early check-in / late checkout</div>
+    </div>
+    <div class="roi-card" style="background: rgba(6,182,212,0.06); border-color: rgba(6,182,212,0.15);">
+      <div class="roi-value" style="color: #06B6D4;">EUR 50.890</div>
+      <div class="roi-label">Skip room cleaning</div>
+    </div>
+    <div class="roi-card" style="background: rgba(54,160,104,0.06); border-color: rgba(54,160,104,0.15);">
+      <div class="roi-value" style="color: var(--green);">EUR 19.152</div>
+      <div class="roi-label">Prihranek časa recepcije (60%)</div>
+    </div>
+    <div class="roi-card" style="background: rgba(246,169,0,0.06); border-color: rgba(246,169,0,0.15);">
+      <div class="roi-value" style="color: var(--yellow);">EUR 4.400</div>
+      <div class="roi-label">Prihranek tiska (digitalizacija)</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 16px; text-align: center; padding: 28px 32px; background: linear-gradient(135deg, rgba(27,146,255,0.1), rgba(54,160,104,0.1)); border: 1.5px solid rgba(27,146,255,0.3); border-radius: 16px; position: relative;">
+    <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-s3); margin-bottom: 8px; font-weight: 600;">Skupna letna korist</div>
+    <div class="roi-value" style="color: var(--white); font-size: 56px; letter-spacing: -1px;">EUR 591.829</div>
+  </div>
+
+  <div class="calc-basis" style="padding: 14px 20px; font-size: 13px; line-height: 1.8;">
+    <p><strong>Osnova:</strong> 143 sob × 365 dni × 65% zasedenost = 33.927 letnih nočitev &nbsp;│&nbsp; ADR: EUR 150</p>
+    <p>Učinek višje ocene: 33.927 × EUR 10 = EUR 339.270</p>
+    <p>Upsell: 33.927 × EUR 150 × 2% = EUR 101.781</p>
+    <p>Early/late: 33.927 × 5% × EUR 45 = EUR 76.336</p>
+    <p>Skip cleaning: 33.927 × 15% × EUR 10 = EUR 50.890</p>
+    <p>Recepcija: 4 FTE × EUR 1.900/mes × 12 × 35% × 60% = EUR 19.152</p>
+    <p>Tisk: EUR 4.400 (pavšalna ocena)</p>
+    <p style="margin-top: 6px; opacity: 0.5;">Vir: STR Benchmark (costar.com/products/str-benchmark)</p>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 18b: REPORT PROMO ==================== -->
+<div class="slide" data-slide-id="report-promo" data-section="5" style="padding: 40px 80px;">
+  <div class="two-col" style="gap: 64px; align-items: center;">
+    <!-- Left: headline + stats -->
+    <div>
+      <div class="label">Vključeno v pilotni projekt</div>
+      <h1 style="margin-bottom: 8px;">Analiza <span class="highlight-yellow">2.369 ocen</span></h1>
+      <p style="margin-bottom: 32px; color: var(--gray-s3); font-size: 15px;">Celovito poročilo z AI analizo vseh javnih ocen na Booking.com. Identificirane prednosti, slabosti, trendi in akcijski načrt.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px;">
+        <div class="card" style="padding: 20px; text-align: center;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--blue-m3);">2.369</div>
+          <div style="font-size: 12px; color: var(--gray-s3); margin-top: 4px;">Ocen analiziranih</div>
+        </div>
+        <div class="card" style="padding: 20px; text-align: center;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--yellow);">62</div>
+          <div style="font-size: 12px; color: var(--gray-s3); margin-top: 4px;">Indeks gostoljubnosti</div>
+        </div>
+        <div class="card" style="padding: 20px; text-align: center;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--green);">6</div>
+          <div style="font-size: 12px; color: var(--gray-s3); margin-top: 4px;">Prednosti identificiranih</div>
+        </div>
+        <div class="card" style="padding: 20px; text-align: center;">
+          <div style="font-size: 36px; font-weight: 700; color: var(--red);">240+</div>
+          <div style="font-size: 12px; color: var(--gray-s3); margin-top: 4px;">Omemb težav naslovljenih</div>
+        </div>
+      </div>
+
+      <div style="padding: 14px 20px; background: rgba(246,169,0,0.06); border: 1px solid rgba(246,169,0,0.15); border-radius: 10px;">
+        <p style="font-size: 14px; color: var(--gray-s3); margin: 0; line-height: 1.6;">Vključuje akcijski načrt v 3 fazah za dvig ocene z <strong style="color: var(--white);">8,5 na 9,0+</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Right: table of contents -->
+    <div>
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-s4); margin-bottom: 20px;">Vsebina poročila</div>
+      <div style="display: flex; flex-direction: column; gap: 0;">
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(27,146,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--blue-m3); flex-shrink: 0;">1</div>
+          <div><div style="font-size: 15px; font-weight: 600; color: var(--white);">Hospitality Index</div><div style="font-size: 12px; color: var(--gray-s4);">7 komponent kakovosti</div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(27,146,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--blue-m3); flex-shrink: 0;">2</div>
+          <div><div style="font-size: 15px; font-weight: 600; color: var(--white);">Pregled in segmentacija</div><div style="font-size: 12px; color: var(--gray-s4);">Ključne metrike, 4 segmenti gostov</div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(54,160,104,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--green); flex-shrink: 0;">3</div>
+          <div><div style="font-size: 15px; font-weight: 600; color: var(--white);">Prednosti hotela</div><div style="font-size: 12px; color: var(--gray-s4);">6 kategorij, citati gostov</div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(218,32,37,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--red); flex-shrink: 0;">4</div>
+          <div><div style="font-size: 15px; font-weight: 600; color: var(--white);">Slabosti in pritožbe</div><div style="font-size: 12px; color: var(--gray-s4);">Prioritiziranje težav</div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(246,169,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--yellow); flex-shrink: 0;">5</div>
+          <div><div style="font-size: 15px; font-weight: 600; color: var(--white);">Tehnološki indeks</div><div style="font-size: 12px; color: var(--gray-s4);">TV, Wi-Fi, digitalna komunikacija</div></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 14px 0;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(27,146,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--blue-m3); flex-shrink: 0;">6</div>
+          <div><div style="font-size: 15px; font-weight: 600; color: var(--white);">Predlog akcijskega načrta</div><div style="font-size: 12px; color: var(--gray-s4);">3 faze za dvig ocene</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 18: PILOT PROPOSAL ==================== -->
+<div class="slide" data-slide-id="pilot" data-section="5" style="padding: 40px 80px;">
+  <div class="label">Naš predlog</div>
+  <h1>Pilotni projekt za <span class="highlight">Hotel Habakuk</span></h1>
+
+  <div class="two-col" style="margin-top: 48px; align-items: stretch;">
+    <div class="card" style="border: 2px solid var(--blue-m3); padding: 32px; position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h3 style="color: var(--blue-m3); margin: 0; font-size: 22px;">Pilotni projekt za Hotel Habakuk</h3>
+      </div>
+      <ul style="list-style: none; padding: 0;">
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">Digitalni check-in (PWA)</li>
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">PMS integracija</li>
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">Poročilo o analizi ocen gostov</li>
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">AI chatbot za goste (večjezičen, 24/7)</li>
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">Room service in naročila</li>
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">Upsell (early check-in, late checkout, skip cleaning)</li>
+        <li style="font-size: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">Povratne informacije gostov</li>
+        <li style="font-size: 15px; padding: 10px 0;">Poročanje in analitika</li>
+      </ul>
+      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px;">
+        <span style="background: rgba(54,160,104,0.1); color: var(--green); padding: 5px 12px; border-radius: 100px; font-size: 12px; font-weight: 600;">Posebni cenovni pogoji</span>
+        <span style="background: rgba(54,160,104,0.1); color: var(--green); padding: 5px 12px; border-radius: 100px; font-size: 12px; font-weight: 600;">Prilagajanje po meri</span>
+        <span style="background: rgba(54,160,104,0.1); color: var(--green); padding: 5px 12px; border-radius: 100px; font-size: 12px; font-weight: 600;">Brezplačne integracije</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 32px; display: flex; flex-direction: column; justify-content: center;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-s3); margin-bottom: 24px;">Redne cene</div>
+      <div style="margin-bottom: 28px;">
+        <div style="font-size: 48px; font-weight: 700; color: var(--white); line-height: 1;">EUR 615</div>
+        <div style="font-size: 15px; color: var(--gray-s4); margin-top: 6px;">na mesec (neto, brez DDV)</div>
+      </div>
+      <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+          <span style="font-size: 14px; color: var(--gray-s4);">Enkratna vzpostavitev</span>
+          <span style="font-size: 18px; font-weight: 600; color: var(--white);">EUR 300</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-size: 14px; color: var(--gray-s4);">Gostov na dan (ocena)</span>
+          <span style="font-size: 18px; font-weight: 600; color: var(--blue-m3);">30</span>
+        </div>
+      </div>
+      <div style="margin-top: 20px; background: rgba(27,146,255,0.06); border: 1px solid rgba(27,146,255,0.12); border-radius: 8px; padding: 12px 16px;">
+        <p style="font-size: 12px; color: var(--gray-s4); line-height: 1.5; margin: 0;">Izračun: 143 sob &times; 70% zasedenost &times; 30% adopcija = 30 gostov/dan. Obračun 30 dni/mesec.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE: LIVE DEMO ==================== -->
+<div class="slide" data-slide-id="live-demo" data-section="5" style="padding: 32px 80px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+  <style>
+    .demo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+      flex: 1;
+    }
+    .demo-device {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .demo-phone {
+      width: 375px;
+      height: 780px;
+      border-radius: 44px;
+      border: 3px solid rgba(255,255,255,0.15);
+      background: #000;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 0 80px rgba(27,146,255,0.10),
+        0 24px 80px rgba(0,0,0,0.5),
+        inset 0 0 0 1px rgba(255,255,255,0.04);
+      overflow: hidden;
+      position: relative;
+    }
+    .demo-phone::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 28px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 3;
+    }
+    .demo-phone::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 4px;
+      z-index: 3;
+    }
+    .demo-phone iframe {
+      width: 375px;
+      height: 780px;
+      border: none;
+      border-radius: 41px;
+      background: #000;
+    }
+    .demo-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-qr {
+      width: 240px;
+      height: 240px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .demo-qr img { width: 100%; height: 100%; display: block; }
+    .demo-url {
+      font-size: 15px;
+      color: var(--blue-m3);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .demo-hint {
+      font-size: 13px;
+      color: var(--gray-s4);
+      margin-top: 4px;
+    }
+  </style>
+
+  <div style="margin-bottom: 24px; text-align: center;">
+    <div class="label" style="margin-bottom: 8px;">Preizkusite v živo</div>
+    <h2>Nevron Mobile za <span class="highlight">Hotel Habakuk</span></h2>
+  </div>
+
+  <div class="demo-wrap">
+    <div class="demo-device">
+      <div class="demo-phone">
+        <iframe src="https://pwa.nevron.co/t/hotel-habakuk/start" loading="eager" allow="clipboard-write" scrolling="yes"></iframe>
+      </div>
+    </div>
+    <div class="demo-right">
+      <h3 style="font-size: 22px; color: var(--white); margin-bottom: 0;">Skenirajte s telefonom</h3>
+      <p style="font-size: 14px; color: var(--gray-s3);">ali obiščite povezavo spodaj</p>
+      <div class="demo-qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Fpwa.nevron.co%2Ft%2Fhotel-habakuk%2Fstart&color=000126&bgcolor=ffffff" alt="QR koda">
+      </div>
+      <div class="demo-url">pwa.nevron.co/t/hotel-habakuk/start</div>
+      <div class="demo-hint">Odpre se kot aplikacija, brez namestitve.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 19: CLOSING ==================== -->
+<div class="slide cover-slide" data-slide-id="closing" data-section="5">
+  <div class="logo-main">
+    <svg viewBox="0 0 960 276.9" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FFFFFF">
+        <path d="M244.3,93.9h30.5V2.1H183v30.5h61.3V93.9z M30.5,185.1H0v91.8h91.8v-30.5H30.5V185.1z M274.8,185.1h-30.5V233L30.5,2.1H0v91.8h30.5V45.7l213.7,231.1h30.5L274.8,185.1z"/>
+        <path d="M467.4,0c-15.3,0-25.3,7.5-29.8,16.7V2.1h-25.4v91.8h25.4v-53c0-13.5,8.2-20.2,19.1-20.2c11.2,0,16.1,6,16.1,18.4v54.7h25.4V35.4C498.3,10.9,485.5,0,467.4,0z M557.3,0c-26.7,0-47.2,18.8-47.2,47.7v1.4c0,29.3,20.2,46.7,47.9,46.7c25.1,0,40.9-11.1,43.9-30.9h-24c-1.6,7.7-7.4,12.8-19.1,12.8c-13.9,0-22.1-8.8-22.8-24h66.2v-7C602.1,13.9,581,0,557.3,0z M536.3,38.1c1.9-13,9.7-20.5,21.1-20.5c12.1,0,19.1,6.7,20,20.5H536.3z M813.3,0c-27.5,0-48.4,18.8-48.4,47.6V49c0,28.6,20.9,46.8,48.3,46.8c27.5,0,48.4-18.4,48.4-47.4V47C861.5,18.4,840.8,0,813.3,0z M835.7,48.6c0,17.4-8.2,27.9-22.5,27.9c-14.4,0-22.5-10.5-22.5-28.1V47c0-17.5,8.4-27.7,22.5-27.7c14.2,0,22.5,10.5,22.5,28.1V48.6z M929.1,0c-15.3,0-25.3,7.5-29.8,16.7V2.1h-25.4v91.8h25.4v-53c0-13.5,8.2-20.2,19.1-20.2c11.2,0,16.1,6,16.1,18.4v54.7H960V35.4C960,10.9,947.2,0,929.1,0z M730.6,19.7V2.1h-25.4v91.8h25.4v-46c0-17.5,10.9-23.7,29.7-23.5V0.7C745.4,0.9,736.4,7.4,730.6,19.7z M650.9,67.7L629,2.1h-27.2l33.5,91.8h28.6l33.3-91.8h-24.6L650.9,67.7z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="divider"></div>
+  <h1>Hvala za vaš čas.</h1>
+  <p style="font-size: 18px; color: var(--gray-s3); margin-bottom: 8px;">Veselimo se priložnosti za skupno sodelovanje.</p>
+  <p style="font-size: 16px; color: var(--gray-s4);">Elevating guest experiences through personalized digital solutions.</p>
+</div>
+
+</div><!-- end deck -->
+
+<!-- Section Navigation Sidebar -->
+<div class="section-nav" id="sectionNav">
+  <div class="section-nav__dot" data-section="1" onclick="jumpToSection(1); event.stopPropagation();">
+    <span class="section-nav__label">O Nevronu</span>
+  </div>
+  <div class="section-nav__dot" data-section="2" onclick="jumpToSection(2); event.stopPropagation();">
+    <span class="section-nav__label">Platforma</span>
+  </div>
+  <div class="section-nav__dot" data-section="3" onclick="jumpToSection(3); event.stopPropagation();">
+    <span class="section-nav__label">AI Intelligence</span>
+  </div>
+  <div class="section-nav__dot" data-section="4" onclick="jumpToSection(4); event.stopPropagation();">
+    <span class="section-nav__label">Analitika</span>
+  </div>
+  <div class="section-nav__dot" data-section="5" onclick="jumpToSection(5); event.stopPropagation();">
+    <span class="section-nav__label">Ponudba</span>
+  </div>
+</div>
+
+<script>
+// ===== Dynamic Slide Initialization =====
+const slides = Array.from(document.querySelectorAll('.slide'));
+let totalSlides = slides.length;
+let currentSlide = 1;
+
+function initSlides() {
+  slides.forEach((s, i) => {
+    s.setAttribute('data-slide', i + 1);
+  });
+  totalSlides = slides.length;
+}
+initSlides();
+
+// ===== Section Navigation =====
+const sectionMap = {};
+slides.forEach(s => {
+  const sec = s.dataset.section;
+  if (sec && sec !== '0') {
+    if (!sectionMap[sec]) sectionMap[sec] = [];
+    sectionMap[sec].push(parseInt(s.dataset.slide));
+  }
+});
+
+const sectionDots = document.querySelectorAll('.section-nav__dot');
+const sectionNav = document.getElementById('sectionNav');
+
+function updateSectionNav() {
+  const currentSection = slides[currentSlide - 1]?.dataset.section;
+  const isEdge = currentSection === '0';
+  sectionNav.style.opacity = isEdge ? '0' : '1';
+  sectionNav.style.pointerEvents = isEdge ? 'none' : 'auto';
+  sectionDots.forEach(d => {
+    d.classList.toggle('active', d.dataset.section === currentSection);
+  });
+}
+
+function jumpToSection(sec) {
+  if (sectionMap[sec] && sectionMap[sec].length > 0) {
+    showSlide(sectionMap[sec][0]);
+  }
+}
+
+// ===== Feature Carousel (Slide 8) =====
+let s8Index = 0;
+const s8Features = Array.from(document.querySelectorAll('.s8-feature'));
+const s8Dots = Array.from(document.querySelectorAll('.s8-dot'));
+const s8Total = s8Features.length;
+let featureSlideNum = 0;
+
+function getFeatureSlideNum() {
+  const el = document.querySelector('[data-slide-id="features"]');
+  return el ? parseInt(el.dataset.slide) : 0;
+}
+
+function showS8Feature(idx) {
+  s8Index = Math.max(0, Math.min(idx, s8Total - 1));
+  s8Features.forEach((f, i) => f.classList.toggle('s8-active', i === s8Index));
+  s8Dots.forEach((d, i) => d.classList.toggle('s8-dot-active', i === s8Index));
+}
+
+function skipCarousel() {
+  if (!featureSlideNum) featureSlideNum = getFeatureSlideNum();
+  showSlide(featureSlideNum + 1);
+}
+
+// ===== Radar Chart =====
+function drawS14Radar() {
+  const svg = document.getElementById('s14RadarSvg');
+  if (!svg) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const vals = (svg.dataset.scores || '').split(',').map(Number);
+  const lbls = (svg.dataset.labels || '').split(',');
+  if (vals.some(isNaN) || vals.length < 7) return;
+  const scores = lbls.map((l, i) => ({ label: l, v: vals[i] }));
+  const cx = 370, cy = 320, r = 230, n = scores.length;
+  svg.innerHTML = '';
+  function mk(tag, attrs) {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  }
+  function pt(i, dist) {
+    const a = (i / n) * 2 * Math.PI - Math.PI / 2;
+    return { x: cx + dist * Math.cos(a), y: cy + dist * Math.sin(a), cos: Math.cos(a) };
+  }
+  // Quadratic scale: compresses low scores near center, expands high scores outward
+  function sToR(score) { return r * Math.pow(score / 10, 2); }
+  // 10 guide rings (scores 1–10)
+  for (var sv = 1; sv <= 10; sv++) {
+    var d = sToR(sv);
+    var pts = Array.from({ length: n }, function(_, i) { var p = pt(i, d); return p.x + ',' + p.y; }).join(' ');
+    var opacity = sv === 10 ? '0.2' : sv >= 8 ? '0.12' : '0.06';
+    svg.appendChild(mk('polygon', { points: pts, fill: 'none', stroke: 'rgba(255,255,255,' + opacity + ')', 'stroke-width': sv === 10 ? '1.5' : '1' }));
+  }
+  // Axis lines
+  scores.forEach(function(_, i) {
+    var p = pt(i, r);
+    svg.appendChild(mk('line', { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: 'rgba(255,255,255,0.08)', 'stroke-width': '1' }));
+  });
+  // Data polygon
+  var polyPts = scores.map(function(s, i) { var p = pt(i, sToR(s.v)); return p.x + ',' + p.y; }).join(' ');
+  svg.appendChild(mk('polygon', { points: polyPts, fill: 'rgba(27,146,255,0.15)', stroke: '#1B92FF', 'stroke-width': '2', 'stroke-linejoin': 'round' }));
+  // Score dots and labels
+  scores.forEach(function(s, i) {
+    var p = pt(i, sToR(s.v));
+    var lp = pt(i, r + 38);
+    svg.appendChild(mk('circle', { cx: p.x, cy: p.y, r: '4', fill: '#1B92FF' }));
+    var anchor = Math.abs(lp.cos) < 0.3 ? 'middle' : lp.cos > 0 ? 'start' : 'end';
+    var txt = mk('text', { x: lp.x, y: lp.y, 'text-anchor': anchor, 'dominant-baseline': 'middle', 'font-family': 'Inter, sans-serif' });
+    var name = document.createElementNS(ns, 'tspan');
+    name.setAttribute('fill', 'rgba(255,255,255,0.5)');
+    name.setAttribute('font-size', '14');
+    name.textContent = s.label + '  ';
+    var val = document.createElementNS(ns, 'tspan');
+    val.setAttribute('fill', '#1B92FF');
+    val.setAttribute('font-size', '16');
+    val.setAttribute('font-weight', '700');
+    val.textContent = s.v;
+    txt.appendChild(name);
+    txt.appendChild(val);
+    svg.appendChild(txt);
+  });
+}
+
+// ===== Core Navigation =====
+const animatedSlideIds = ['guest-checkin', 'ai-phases'];
+
+function showSlide(n) {
+  if (n < 1 || n > totalSlides) return;
+  slides.forEach(s => s.classList.remove('active'));
+  const target = slides[n - 1];
+  if (target) {
+    if (animatedSlideIds.includes(target.dataset.slideId)) {
+      void target.offsetWidth;
+    }
+    target.classList.add('active');
+    currentSlide = n;
+    const displayTotal = totalSlides - 1;
+    document.getElementById('slideNumber').textContent = Math.min(n, displayTotal) + ' / ' + displayTotal;
+    document.getElementById('progressBar').style.width = Math.min((n / displayTotal) * 100, 100) + '%';
+    updateSectionNav();
+
+    // Animate gauge rings on guest analysis slides
+    target.querySelectorAll('.gauge-ring').forEach(function(ring) {
+      var t = parseFloat(ring.getAttribute('data-target'));
+      var circ = 2 * Math.PI * parseFloat(ring.getAttribute('r') || 80);
+      ring.style.strokeDasharray = t + ' ' + circ;
+    });
+    target.querySelectorAll('.comp-fill').forEach(function(fill) {
+      setTimeout(function() { fill.style.width = fill.getAttribute('data-width'); }, 100);
+    });
+
+    // Feature carousel reset
+    if (!featureSlideNum) featureSlideNum = getFeatureSlideNum();
+    if (n === featureSlideNum) {
+      showS8Feature(currentSlide > featureSlideNum ? s8Total - 1 : 0);
+    }
+
+    // Radar chart
+    var repSlide = document.querySelector('[data-slide-id="reputation"]');
+    if (repSlide && parseInt(repSlide.dataset.slide) === n) {
+      drawS14Radar();
+    }
+  }
+}
+
+function stepForward() {
+  if (!featureSlideNum) featureSlideNum = getFeatureSlideNum();
+  if (currentSlide === featureSlideNum && s8Index < s8Total - 1) {
+    showS8Feature(s8Index + 1);
+  } else {
+    showSlide(currentSlide + 1);
+  }
+}
+
+function stepBack() {
+  if (!featureSlideNum) featureSlideNum = getFeatureSlideNum();
+  if (currentSlide === featureSlideNum && s8Index > 0) {
+    showS8Feature(s8Index - 1);
+  } else {
+    showSlide(currentSlide - 1);
+  }
+}
+
+// ===== Keyboard =====
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault();
+    stepForward();
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    stepBack();
+  }
+  if (e.key === 'Home') showSlide(1);
+  if (e.key === 'End') showSlide(totalSlides);
+  // Escape skips carousel
+  if (e.key === 'Escape') {
+    if (!featureSlideNum) featureSlideNum = getFeatureSlideNum();
+    if (currentSlide === featureSlideNum) skipCarousel();
+  }
+  // Number keys 1-5 jump to sections
+  if (e.key >= '1' && e.key <= '5') {
+    jumpToSection(parseInt(e.key));
+  }
+});
+
+// ===== Click + Touch =====
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.section-nav, .s8-dots, .skip-btn')) return;
+  if (e.clientX > window.innerWidth / 2) {
+    stepForward();
+  } else {
+    stepBack();
+  }
+});
+
+var touchStartX = 0;
+document.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', function(e) {
+  var diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) stepForward();
+    else stepBack();
+  }
+});
+
+// ===== Init =====
+showSlide(1);
+</script>
+
+</body>
+</html>
